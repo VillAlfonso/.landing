@@ -17,7 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
-  return { title: project ? `${project.title} — Quert Alfonso M. Villafuerte` : "project not found", description: project?.description };
+  return { title: project ? `${project.title} | Quert Alfonso M. Villafuerte` : "project not found", description: project?.description };
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -40,6 +40,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <div className="mt-8 flex flex-wrap gap-3">
           {project.playable && <a href="#play" className="rounded border border-ink/25 px-4 py-3 text-[12px] hover:bg-ink/5">▶ play in browser</a>}
           {source && <a href={source} target="_blank" rel="noopener noreferrer" className="rounded border border-ink/25 px-4 py-3 text-[12px] hover:bg-ink/5">source on GitHub ↗</a>}
+          {project.privateSource && <Link href="/contact" className="rounded border border-ink/25 px-4 py-3 text-[12px] hover:bg-ink/5">private source, ask for a walkthrough →</Link>}
           <a href={`/showcase/index.html#/p/${slug}`} className="rounded border border-ink/25 px-4 py-3 text-[12px] hover:bg-ink/5">full media showcase →</a>
         </div>
       </Reveal>

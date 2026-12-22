@@ -18,9 +18,21 @@ export type Project = {
   sample?: boolean;
   privateSource?: boolean;
   playable?: boolean;
+  /** second row on the homepage, under the featured project */
+  pinned?: boolean;
 };
 
 export const projects: Project[] = [
+  {
+    slug: "motion-studio",
+    title: "motion studio",
+    year: "2026",
+    description:
+      "a code-only animation studio that turns a recorded narration into a motion graphics video. claude plans each scene in one line of text, the engine draws it, and a browser preview shows the source code behind every layer.",
+    tech: ["claude", "javascript", "node.js", "three.js", "python", "whisper", "ffmpeg", "playwright"],
+    featured: true,
+    privateSource: true,
+  },
   {
     slug: "revelator",
     title: "revelator",
@@ -29,6 +41,7 @@ export const projects: Project[] = [
       "my institutional capstone: a web and mobile-capable document screening app for CCJE personnel at LSPU San Pablo. react meets fastapi, authenticated accounts, scan history, and gemini-assisted image analysis for human review.",
     tech: ["react", "vite", "capacitor", "python", "fastapi", "sqlite", "gemini"],
     href: "https://github.com/VillAlfonso/Revelator",
+    pinned: true,
   },
   {
     slug: "aaaflow",
@@ -53,7 +66,7 @@ export const projects: Project[] = [
     ],
     // in-site showcase page (public/showcase, built by showcase-kit)
     href: "/showcase/index.html#/p/aaaflow",
-    featured: true,
+    pinned: true,
   },
   {
     slug: "ark",

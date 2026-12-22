@@ -9,7 +9,7 @@ import { contactConfigured } from "@/lib/contact";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "contact — Quert Alfonso M. Villafuerte",
+  title: "contact | Quert Alfonso M. Villafuerte",
 };
 
 export default function ContactPage() {

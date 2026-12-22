@@ -8,7 +8,7 @@ import { projects } from "@/data/projects";
 import Toolbox from "@/components/Toolbox";
 
 export const metadata: Metadata = {
-  title: "projects — Quert Alfonso M. Villafuerte",
+  title: "projects | Quert Alfonso M. Villafuerte",
 };
 
 export default function ProjectsPage() {

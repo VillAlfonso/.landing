@@ -6,7 +6,7 @@
   "problem": "Bring the steps of making a narrated video into one workspace: script, voice, visuals, editing, preview, and export. The timeline follows the actual narration so scenes stay aligned with what is being said.",
   "status": "active",
   "year": 2026,
-  "featured": true,
+  "featured": false,
   "tech": [
     "python",
     "fastapi",

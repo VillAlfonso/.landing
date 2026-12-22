@@ -1,14 +1,16 @@
 import Link from "next/link";
 import { projects } from "@/data/projects";
+import { projectDetails } from "@/data/projectDetails";
 import TechChip from "./TechChip";
 
 export default function FeaturedProject() {
   const project = projects.find((p) => p.featured)!;
+  const detail = projectDetails[project.slug];
   return (
-    <Link href="/projects/aaaflow" className="group block overflow-hidden rounded-lg border border-ink/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
+    <Link href={`/projects/${project.slug}`} className="group block overflow-hidden rounded-lg border border-ink/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
       <div className="relative border-b border-ink/15">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/showcase/media/aaaflow/06-preview-play.png" alt="AAAFlow Studio's video preview workspace, with storyboard, voiceover, editing, and publishing steps" className="aspect-[16/9] w-full object-cover object-top" loading="lazy" />
+        <img src={detail.image} alt={detail.imageAlt ?? `${project.title} preview`} className="aspect-[16/9] w-full object-cover object-top" loading="lazy" />
         <span className="absolute bottom-3 left-3 rounded border border-ink/20 bg-paper px-3 py-2 text-[10px] uppercase tracking-wider">inside the studio · app preview</span>
       </div>
       <div className="p-5 md:p-8">

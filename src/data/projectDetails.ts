@@ -13,6 +13,21 @@ export type ProjectDetail = {
 };
 
 export const projectDetails: Record<string, ProjectDetail> = {
+  "motion-studio": {
+    category: "AI workflow · animation engine",
+    purpose: "AI video tools usually give you a finished clip you cannot edit. I wanted the opposite: every frame drawn by code, timed to my own voice, with a plain text plan I can read, change, and check.",
+    features: [
+      { title: "Timed to the voice", body: "Whisper large-v3 runs on my own GPU and times every word. A scene is anchored to the words that start it, so when the narration changes, the visuals move with it." },
+      { title: "AI with rules it has to pass", body: "Claude writes the scene plan and any new animation code. A checker then flags broken timing, repeated animations, and unreadable screenshots before I review anything." },
+      { title: "See the code behind every layer", body: "The preview runs in the browser. Click a layer to see its line in the plan and its source code, leave a note on the picture, and the next edit goes to that exact spot." },
+    ],
+    workflow: ["Record the narration. Whisper times each word and compares it with the script.", "Claude writes the composition, one short line per scene.", "The checker runs until the plan passes, then I review it in the preview and leave notes.", "Export to 2K or 4K through FFmpeg on the GPU."],
+    implementation: "The engine, checker, and local preview server are JavaScript on Node, with three.js for layers, cameras, and 3D sets. Transcription and audio cleanup are Python. Each channel keeps its own kit of styles, templates, and adapters (maps, icons, 3D models, cutouts), so changing one look never breaks another. I built it with Claude as the coding agent, working from a written playbook of rules and approval stops.",
+    scope: "In active development and used for my own videos. The largest project in it so far is a 14-minute 3D story planned across 344 shots, still in progress. The source is private for now, and I am happy to walk through it on a call. These screenshots show the real preview app running sample reels and that unfinished film, not final exports.",
+    image: "/showcase/media/motion-studio/01-map-scene.png",
+    imageAlt: "Motion Studio preview: an animated map of the United States beside the scene plan and layer list",
+    showcase: "/showcase/index.html#/p/motion-studio",
+  },
   alafuenca: {
     "category": "web development · hotel booking demo",
     "purpose": "Bring hotel discovery and reservations into one website, from browsing rooms and event spaces to submitting a booking for staff review.",
@@ -65,7 +80,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
       { title: "Original ASCII animation", body: "The title artwork, battle frames, and team credits come directly from the original C# source. The browser edition animates those frames in a fixed console-style playfield." },
     ],
     workflow: ["Choose single player or player vs player.", "Start with two charges and lock in an affordable action.", "Watch both moves resolve through the original ASCII frames.", "Continue until one action wins, then replay or return to the menu."],
-    implementation: "Originally built entirely as a terminal game in C# — no graphical user interface or game engine. All visuals were text and ASCII characters printed to the console, with keyboard input. The original project is Final-Project-ITEC-102 (2023). Quert Alfonso M. Villafuerte is credited for player-vs-player, game mechanics, front-end game creation, and animation; Riz Ivan G. Verana for menus; Angelo S. Averion for single-player and menu design. The browser port separates the action rules, state machine, and extracted artwork.",
+    implementation: "Originally built entirely as a terminal game in C#, with no graphical user interface or game engine. All visuals were text and ASCII characters printed to the console, with keyboard input. The original project is Final-Project-ITEC-102 (2023). Quert Alfonso M. Villafuerte is credited for player-vs-player, game mechanics, front-end game creation, and animation; Riz Ivan G. Verana for menus; Angelo S. Averion for single-player and menu design. The browser port separates the action rules, state machine, and extracted artwork.",
     scope: "A browser recreation using the original visual assets and documented rules, with valid charge deductions and consistent counters. It includes same-device multiplayer, not online matchmaking. The GitHub button links to this public browser edition; original team credits remain in-game. Browser fonts and timing may differ from the Windows console.",
   },
   aaaflow: {

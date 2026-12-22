@@ -40,7 +40,7 @@ export const achievements = [
     pdf: "/certificates/it-skills-olympics.pdf",
   },
   {
-    title: "IT Specialist — Cloud Computing",
+    title: "IT Specialist: Cloud Computing",
     issuer: "Certiport · Pearson",
     date: "May 21, 2026",
     summary: "Completed the Information Technology Specialist certification requirements in Cloud Computing, demonstrating foundational knowledge of cloud solutions.",
@@ -52,15 +52,15 @@ export const achievements = [
 
 export const education: Education[] = [
   {
-    years: "2023 — 2027",
+    years: "2023 to 2027",
     school: "Laguna State Polytechnic University",
     logo: "/education/lspu.png",
     logoAlt: "Laguna State Polytechnic University seal",
-    program: "BS Information Technology — Web and Mobile Application Development",
+    program: "BS Information Technology, Web and Mobile Application Development",
     note: "4th year · San Pablo City Campus · expected graduation 2027",
   },
   {
-    years: "2017 — 2023",
+    years: "2017 to 2023",
     school: "Liceo De San Pablo",
     logo: "/education/san-pablo-diocesan-schools.png",
     logoAlt: "San Pablo Diocesan Catholic Schools System seal",

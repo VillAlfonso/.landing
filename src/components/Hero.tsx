@@ -227,7 +227,7 @@ export default function Hero() {
             {profile.name}
           </h1>
           <p className="mt-4 text-[13px] leading-relaxed text-ink/60 md:text-sm">
-            {profile.tagline} — portfolio no.01
+            {profile.tagline}
           </p>
           <p className="mt-2 flex items-center gap-2 text-[13px] text-ink/80 md:text-sm">
             <span className="inline-block h-[7px] w-[7px] rounded-full bg-ink" />

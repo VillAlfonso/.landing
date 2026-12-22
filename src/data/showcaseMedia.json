@@ -200,6 +200,50 @@
       "role": "shot"
     }
   ],
+  "motion-studio": [
+    {
+      "type": "image",
+      "src": "/showcase/media/motion-studio/01-map-scene.png",
+      "caption": "A map scene from the sample reel. Each named place lights up on its own cue, and the panel shows the one line that wrote the scene.",
+      "role": "hero",
+      "group": "The preview"
+    },
+    {
+      "type": "image",
+      "src": "/showcase/media/motion-studio/02-layer-code.png",
+      "caption": "A flight route drawn along the real great circle, with the source code of that layer open beside it.",
+      "role": "shot",
+      "group": "The preview"
+    },
+    {
+      "type": "image",
+      "src": "/showcase/media/motion-studio/03-3d-editor.png",
+      "caption": "The 3D editor on a story still in progress: a school built in code, posed figures, and the film camera's view in the corner.",
+      "role": "shot",
+      "group": "3D sets"
+    },
+    {
+      "type": "image",
+      "src": "/showcase/media/motion-studio/04-palette-sections.png",
+      "caption": "Palette sections. Colors are set by role, so one click recolors a whole part of the video.",
+      "role": "shot",
+      "group": "The preview"
+    },
+    {
+      "type": "image",
+      "src": "/showcase/media/motion-studio/05-globe.png",
+      "caption": "A turning globe that lands on the place being named.",
+      "role": "shot",
+      "group": "The preview"
+    },
+    {
+      "type": "image",
+      "src": "/showcase/media/motion-studio/06-3d-hallway.png",
+      "caption": "The same school from the hallway, with two characters blocked for a shot.",
+      "role": "shot",
+      "group": "3D sets"
+    }
+  ],
   "prosody": [
     {
       "type": "image",
