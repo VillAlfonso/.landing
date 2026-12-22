@@ -8,7 +8,7 @@ import { ShieldDoodle } from "@/components/doodles";
 import { education, badges, achievements } from "@/data/credentials";
 
 export const metadata: Metadata = {
-  title: "credentials — Quert Alfonso M. Villafuerte",
+  title: "credentials | Quert Alfonso M. Villafuerte",
 };
 
 function SubHeader({ title, note }: { title: string; note?: string }) {
@@ -28,7 +28,7 @@ export default function CredentialsPage() {
   return (
     <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pt-24 md:px-10 md:pt-28">
       <Scribble className="right-[8%] top-[120px] hidden -rotate-3 text-lg opacity-[0.09] lg:block">
-        b. 2004 — everything after that is on this page
+        b. 2004, everything after that is on this page
       </Scribble>
 
       <Link href="/" className="mb-7 inline-block text-[12px] text-ink/60 hover:text-ink">← back to home</Link>

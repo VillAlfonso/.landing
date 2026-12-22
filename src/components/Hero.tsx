@@ -45,7 +45,7 @@ const LOGO_SLOTS: Slot[] = [
   { x: 74, y: 12, s: 78, d: 0.95, r: 1.2, dur: 7.5 },
   { x: 12, y: 16, s: 64, d: 0.6, r: -0.9, dur: 8.5 },
   { x: 84, y: 56, s: 92, d: 1.0, r: 0.7, dur: 6.5, sy: 72 },
-  { x: 20, y: 68, s: 56, d: 0.45, r: -1.4, dur: 9.1 },
+  { x: 20, y: 68, s: 56, d: 0.45, r: -1.4, dur: 9.1, sy: 79 },
   { x: 6, y: 40, s: 52, d: 0.4, r: 1.6, dur: 8.2 },
   { x: 88, y: 32, s: 76, d: 0.8, r: -0.6, dur: 7.1 },
   { x: 15, y: 85, s: 72, d: 0.7, r: 1.0, dur: 9.4 },
@@ -227,7 +227,7 @@ export default function Hero() {
             {profile.name}
           </h1>
           <p className="mt-4 text-[13px] leading-relaxed text-ink/60 md:text-sm">
-            {profile.tagline} — portfolio no.01
+            {profile.tagline}
           </p>
           <p className="mt-2 flex items-center gap-2 text-[13px] text-ink/80 md:text-sm">
             <span className="inline-block h-[7px] w-[7px] rounded-full bg-ink" />

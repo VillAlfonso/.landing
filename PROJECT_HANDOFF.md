@@ -15,7 +15,7 @@ Last updated: November 7, 2026. This is a project summary, not a verbatim chat e
 ## User decisions
 
 - Keep the monochrome notebook design, grid background, Anton / IBM Plex Mono / Caveat fonts, light/dark themes, and responsive layouts.
-- AAAFlow Studio is the homepage's featured project and has a screenshot banner.
+- Motion Studio is the homepage's featured project (since December 22, 2026). Revelator and AAAFlow are pinned below it.
 - All project cards open `/projects/<slug>` inside the site, not GitHub directly.
 - Each subpage has a GitHub button, back links, overview, features, workflow, and implementation/scope notes.
 - All eleven portfolio repositories are public, including ark, showcase-kit, Capture, and Reanimen (the user explicitly requested those visibility changes).
@@ -110,3 +110,11 @@ Last updated: November 7, 2026. This is a project summary, not a verbatim chat e
 - Build and four desktop/mobile/light/dark combinations passed, including image
   enlargement, Escape dismissal, source/back links, and icon coverage.
 - There are now 14 project routes and showcase entries.
+
+## Motion Studio (December 22, 2026)
+
+- Motion Studio replaces AAAFlow as the featured project. AAAFlow keeps its page.
+- `pinned: true` in `projects.ts` fills the homepage row under the featured card (`PinnedProjects.tsx`).
+- The featured card reads its image from `projectDetails.ts`, so changing `featured` is enough.
+- The repo `VillAlfonso/motion-studio` is private, so there is no source button. If it goes public, set `href` and remove `privateSource`.
+- Screenshots are the real preview app (UI version 15) running Maps reel and Zombie Crush. Nothing was exported.

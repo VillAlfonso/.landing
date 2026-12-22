@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import Reveal from "@/components/Reveal";
 import SectionHeader from "@/components/SectionHeader";
 import FeaturedProject from "@/components/FeaturedProject";
+import PinnedProjects from "@/components/PinnedProjects";
 import { SquiggleUnderline } from "@/components/doodles";
 import { profile } from "@/data/profile";
 import { achievements } from "@/data/credentials";
@@ -14,7 +15,27 @@ export default function Home() {
     <div>
       <Hero />
 
-      <section className="relative z-10 mx-auto mb-20 w-full max-w-6xl px-5 md:px-10">
+      <section className="relative z-10 mx-auto mt-6 w-full max-w-6xl px-5 md:px-10">
+        <Reveal>
+          <SectionHeader title="featured work" note="the good stuff" />
+        </Reveal>
+        <Reveal delay={0.05}>
+          <FeaturedProject />
+        </Reveal>
+        <Reveal>
+          <PinnedProjects />
+        </Reveal>
+        <Reveal>
+          <Link
+            href="/projects"
+            className="mt-7 inline-block text-[13px] text-ink/60 transition-colors hover:text-ink"
+          >
+            all projects →
+          </Link>
+        </Reveal>
+      </section>
+
+      <section className="relative z-10 mx-auto mt-24 w-full max-w-6xl px-5 md:px-10">
         <Reveal>
           <SectionHeader title="about the work" note="still curious" />
           <div className="grid gap-10 md:grid-cols-2">
@@ -33,23 +54,6 @@ export default function Home() {
               ))}
             </div>
           </div>
-        </Reveal>
-      </section>
-
-      <section className="relative z-10 mx-auto mt-6 w-full max-w-6xl px-5 md:px-10">
-        <Reveal>
-          <SectionHeader title="featured work" note="the good stuff" />
-        </Reveal>
-        <Reveal delay={0.05}>
-          <FeaturedProject />
-        </Reveal>
-        <Reveal>
-          <Link
-            href="/projects"
-            className="mt-7 inline-block text-[13px] text-ink/60 transition-colors hover:text-ink"
-          >
-            all projects →
-          </Link>
         </Reveal>
       </section>
 
@@ -72,6 +76,9 @@ export default function Home() {
             </span>
             <SquiggleUnderline className="absolute -bottom-2 left-0 h-[8px] w-full text-ink/50" />
           </Link>
+          <p className="mt-7 text-[13px] text-ink/60">
+            <a href={`mailto:${profile.email}`} className="break-all underline decoration-ink/30 underline-offset-4 hover:text-ink">{profile.email}</a>
+          </p>
         </Reveal>
       </section>
     </div>

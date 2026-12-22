@@ -20,6 +20,8 @@ import {
   siDotnet,
   siCss,
 
+  siNodedotjs,
+  siThreedotjs,
   siCloudflare,
   siFastapi,
   siFfmpeg,
@@ -66,6 +68,8 @@ export const simpleIconPaths: Record<string, string> = {
   ".net framework": siDotnet.path,
   "css": siCss.path,
 
+  "node.js": siNodedotjs.path,
+  "three.js": siThreedotjs.path,
   python: siPython.path,
   javascript: siJavascript.path,
   cloudflare: siCloudflare.path,
@@ -94,6 +98,7 @@ export const iconColors: Record<string, string> = {
   ".net framework": `#${siDotnet.hex}`,
   "css": `#${siCss.hex}`,
 
+  "node.js": `#${siNodedotjs.hex}`,
   python: `#${siPython.hex}`,
   javascript: `#${siJavascript.hex}`,
   cloudflare: `#${siCloudflare.hex}`,

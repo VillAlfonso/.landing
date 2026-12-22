@@ -1,0 +1,97 @@
+{
+  "slug": "motion-studio",
+  "name": "motion studio",
+  "tagline": "AI workflow · animation engine",
+  "summary": "a code-only animation studio that turns a recorded narration into a motion graphics video. claude plans each scene in one line of text, the engine draws it, and a browser preview shows the source code behind every layer.",
+  "problem": "AI video tools usually give you a finished clip you cannot edit. I wanted the opposite: every frame drawn by code, timed to my own voice, with a plain text plan I can read, change, and check.",
+  "status": "active",
+  "year": 2026,
+  "featured": true,
+  "tech": [
+    "claude",
+    "javascript",
+    "node.js",
+    "three.js",
+    "python",
+    "whisper",
+    "ffmpeg",
+    "playwright"
+  ],
+  "topics": [
+    "AI workflow",
+    "animation engine"
+  ],
+  "highlights": [
+    "Timed to the voice: Whisper large-v3 runs on my own GPU and times every word. A scene is anchored to the words that start it, so when the narration changes, the visuals move with it.",
+    "AI with rules it has to pass: Claude writes the scene plan and any new animation code. A checker then flags broken timing, repeated animations, and unreadable screenshots before I review anything.",
+    "See the code behind every layer: The preview runs in the browser. Click a layer to see its line in the plan and its source code, leave a note on the picture, and the next edit goes to that exact spot."
+  ],
+  "metrics": [],
+  "links": [
+    {
+      "label": "Project overview",
+      "url": "/projects/motion-studio",
+      "kind": "other"
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "src": "media/01-map-scene.png",
+      "caption": "A map scene from the sample reel. Each named place lights up on its own cue, and the panel shows the one line that wrote the scene.",
+      "role": "hero",
+      "group": "The preview"
+    },
+    {
+      "type": "image",
+      "src": "media/02-layer-code.png",
+      "caption": "A flight route drawn along the real great circle, with the source code of that layer open beside it.",
+      "role": "shot",
+      "group": "The preview"
+    },
+    {
+      "type": "image",
+      "src": "media/03-3d-editor.png",
+      "caption": "The 3D editor on a story still in progress: a school built in code, posed figures, and the film camera's view in the corner.",
+      "role": "shot",
+      "group": "3D sets"
+    },
+    {
+      "type": "image",
+      "src": "media/04-palette-sections.png",
+      "caption": "Palette sections. Colors are set by role, so one click recolors a whole part of the video.",
+      "role": "shot",
+      "group": "The preview"
+    },
+    {
+      "type": "image",
+      "src": "media/05-globe.png",
+      "caption": "A turning globe that lands on the place being named.",
+      "role": "shot",
+      "group": "The preview"
+    },
+    {
+      "type": "image",
+      "src": "media/06-3d-hallway.png",
+      "caption": "The same school from the hallway, with two characters blocked for a shot.",
+      "role": "shot",
+      "group": "3D sets"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "The workflow",
+      "body": "- Record the narration. Whisper times each word and compares it with the script.\n- Claude writes the composition, one short line per scene.\n- The checker runs until the plan passes, then I review it in the preview and leave notes.\n- Export to 2K or 4K through FFmpeg on the GPU."
+    },
+    {
+      "heading": "Under the hood",
+      "body": "The engine, checker, and local preview server are JavaScript on Node, with three.js for layers, cameras, and 3D sets. Transcription and audio cleanup are Python. Each channel keeps its own kit of styles, templates, and adapters (maps, icons, 3D models, cutouts), so changing one look never breaks another. I built it with Claude as the coding agent, working from a written playbook of rules and approval stops."
+    },
+    {
+      "heading": "Scope & current state",
+      "body": "In active development and used for my own videos. The largest project in it so far is a 14-minute 3D story planned across 344 shots, still in progress. The source is private for now, and I am happy to walk through it on a call. These screenshots show the real preview app running sample reels and that unfinished film, not final exports."
+    }
+  ],
+  "generated_at": "2026-12-22",
+  "generated_by": "showcase-kit + portfolio curation"
+}

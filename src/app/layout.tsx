@@ -25,9 +25,15 @@ const caveat = Caveat({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://quert.site"),
-  title: "Quert Alfonso M. Villafuerte — portfolio",
+  title: "Quert Alfonso M. Villafuerte | AI tools & automation",
   description:
-    "Web applications, local AI experiments, and creative tools by Quert Alfonso M. Villafuerte — BSIT WMAD student, TESDA NC II holder, and Python Programming school representative.",
+    "AI tools, automation, and web apps by Quert Alfonso M. Villafuerte, a fourth-year IT student in the Philippines. See Motion Studio, Revelator, and AAAFlow.",
+  openGraph: {
+    type: "website",
+    url: "/",
+    images: [{ url: "/showcase/media/motion-studio/01-map-scene.png", width: 1600, height: 1000, alt: "Motion Studio, a code-only animation studio" }],
+  },
+  twitter: { card: "summary_large_image" },
   alternates: { canonical: "/" },
 };
 
