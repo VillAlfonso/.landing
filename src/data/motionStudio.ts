@@ -5,93 +5,6 @@
  */
 const pic = (name: string) => `/motion-studio/${name}.webp`;
 
-export type StartPath = "voice" | "script";
-export type FlowStep = {
-  id: string;
-  title: string;
-  who: string;
-  body: string;
-  /** where the studio waits for my OK */
-  stop?: string;
-  outLabel: string;
-  out: string;
-  image?: string;
-  imageAlt?: string;
-  only?: StartPath;
-};
-
-export const startPaths: { id: StartPath; label: string; hint: string }[] = [
-  { id: "voice", label: "I record my voice first", hint: "I already know what I want to say" },
-  { id: "script", label: "Claude drafts the script first", hint: "I only have a topic" },
-];
-
-export const flowSteps: FlowStep[] = [
-  {
-    id: "research", only: "script", title: "Research the topic", who: "Claude + a cheaper helper model",
-    body: "I give it a topic and a channel. A small helper model gathers and saves the sources so the main one doesn't waste usage on it. Every claim gets a grade from A to D, and competing explanations are weighed against each other.",
-    stop: "I read the one-page brief and pick the angle.",
-    outLabel: "what comes out", out: "brief.md\nsources.json   claims graded A to D, quotes checked",
-  },
-  {
-    id: "script", only: "script", title: "Draft the script", who: "Claude, with my scripting prompt",
-    body: "Claude writes from the brief using a prompt I wrote. It maps out the sections, then writes one section at a time. If a real clip would say it better, the script marks the spot.",
-    stop: "I OK each section before it writes the next one.",
-    outLabel: "what comes out", out: "script.txt\n[CLIP] lines where a real clip should play",
-  },
-  {
-    id: "record", title: "Record the narration", who: "Me",
-    body: "I read it into a mic. Bad takes and long pauses are fine because the next step deals with them. For quick tests I sometimes use a generated voice that runs on my PC.",
-    outLabel: "what goes in", out: "input/narration.wav\ninput/script.txt",
-  },
-  {
-    id: "transcribe", title: "Clean it and time every word", who: "Python + Whisper on my GPU",
-    body: "The studio cleans up the noise and room sound, then Whisper large-v3 gives every word a start and end time. Dead air over a second gets cut down to a natural pause. It also compares what I said with the script.",
-    stop: "I check the differences before anything gets drawn.",
-    outLabel: "what comes out", out: "transcript.txt\nwords.json        a time for every word\nscript-check.md   what I said vs what I wrote",
-  },
-  {
-    id: "adapters", title: "Fetch what the video needs", who: "Channel adapters + a helper model",
-    body: "Each channel turns on its own adapters. They can cut a person out of a photo, screenshot the page a claim came from, draw a real map or pull the exact seconds of a clip. A 3D story channel uses its own sets and characters instead.",
-    outLabel: "example", out: "cutout   evidence   clips   map animation\nicons    motion presets     3D models",
-    image: pic("maps-r05"), imageAlt: "A map scene showing the real distance between Santa Clara and Singapore",
-  },
-  {
-    id: "compose", title: "Plan the whole video as text", who: "Claude",
-    body: "Everything hangs on this step. The whole video is a text file with one line per shot. The line says where we are, what lens, who is in it and which words start it. If a shot is wrong, I change one line.",
-    outLabel: "a real line from The Polite Man",
-    out: "SH016 @10 | shot shopin spot=line size=fs angle=eye\nlens=35 move=static cast=\"L11:c T07:c\" cam=lock\n| state-chip \"SORRY\" count=2 hue=teal",
-    image: pic("polite-sh016"), imageAlt: "The shot that line draws: a polite man bows to a robber holding a huge hammer",
-  },
-  {
-    id: "check", title: "Check it before I look", who: "Code",
-    body: "A checker goes through the plan and complains about broken timing, repeated animations, text off the edge and shots that are too short. A 3D story also gets a sweep that asks if everyone and everything in the plan is really on screen.",
-    outLabel: "the checker on The Polite Man", out: "38 scenes, 80 layers, 1:03.6\nwarn  SH015: 0.60 s is very short\n0 errors, 2 warnings",
-  },
-  {
-    id: "previz", title: "Watch it in the previz", who: "Me",
-    body: "The previz is the whole video running live in the browser, before any export. I can fly around the 3D set, move the camera, pose people, recolor a section or open the code of any layer. If something bugs me, I draw a box on it and leave a note.",
-    stop: "Nothing goes further until I say it's good.",
-    outLabel: "what I see", out: "3D set + the film camera's view\ntimeline, layers, palette, notes, sound",
-    image: "/showcase/media/motion-studio/07-shop-studio-view.png", imageAlt: "The previz showing a 3D shop set, the film camera view in the corner and the layer list",
-  },
-  {
-    id: "changes", title: "Fix only what I pointed at", who: "Claude",
-    body: "Each note knows its shot and its layer, so Claude edits that exact line and leaves the rest alone. Then it goes back through the checker and back to me. This loop runs as many times as it needs to.",
-    outLabel: "the loop", out: "note  >  edit the line  >  check  >  previz",
-  },
-  {
-    id: "export", title: "Export", who: "Only me",
-    body: "Claude is not allowed to press this button. When I'm happy, I export in 2K or 4K. The frames go through FFmpeg on my GPU and the voice, music and sounds get mixed in.",
-    stop: "I press Export. Nobody else does.",
-    outLabel: "what comes out", out: "2560 x 1440 or 3840 x 2160, 30 fps",
-  },
-  {
-    id: "grow", title: "Keep the good parts", who: "Claude, when I say the video is done",
-    body: "New pieces made for a video move into that channel's kit, so the next one starts with more to work with. Channels never share a look, so changing one can't break another.",
-    outLabel: "where it goes", out: "channels/<channel>/style/templates",
-  },
-];
-
 export type Reel = {
   id: string; title: string; kind: string; facts: string; body: string;
   frames: { src: string; label: string }[];
@@ -100,14 +13,14 @@ const frames = (key: string, list: [string, string][]) => list.map(([id, label])
 
 export const reels: Reel[] = [
   {
-    id: "zombie", title: "Zombie Crush", kind: "3D story", facts: "14:45 · 344 shots · my own voice",
-    body: "The biggest one so far. A boy tries to save his crush from a zombie outbreak at school. The school is one 3D set built in code and the light follows the time of day. Still being worked on.",
-    frames: frames("zombie", [["sh020", "The announcement"], ["sh026", "Everyone turns to the door"], ["sh013", "Hana by the window"], ["sh055", "Still at her desk"], ["sh067", "Hiding in the closet"], ["sh073", "Something slow outside"], ["sh099", "She lifts a hand"], ["sh110", "Staying alive in the dark"], ["sh127", "Out in the hallway"], ["sh145", "She sits down by the lockers"], ["sh172", "On the stairs"], ["sh200", "Hana, later"]]),
-  },
-  {
     id: "beniffer", title: "Beniffer", kind: "3D story", facts: "11:08 · 237 scenes · generated voice",
     body: "A fan what-if inspired by Tenkai Knights. A new girl sits on the climbing tower every day and says everything is boring. The whole town is code: the street, the park, the arcade and a ramen stand.",
     frames: frames("beniffer", [["sh001", "The first time he sees her"], ["sh005", "The red headband"], ["sh010", "Same tower every day"], ["sh019", "He climbs up"], ["sh069", "The arcade"], ["sh121", "He found her brick"], ["sh147", "Ramen under the bridge"], ["sh156", "Watching the sunset"], ["sh163", "\"Don't tell anyone\""]]),
+  },
+  {
+    id: "zombie", title: "Zombie Crush", kind: "3D story", facts: "14:45 · 344 shots · my own voice",
+    body: "The biggest one so far. A boy tries to save his crush from a zombie outbreak at school. The school is one 3D set built in code and the light follows the time of day. Still being worked on.",
+    frames: frames("zombie", [["sh020", "The announcement"], ["sh026", "Everyone turns to the door"], ["sh013", "Hana by the window"], ["sh055", "Still at her desk"], ["sh067", "Hiding in the closet"], ["sh073", "Something slow outside"], ["sh099", "She lifts a hand"], ["sh110", "Staying alive in the dark"], ["sh127", "Out in the hallway"], ["sh145", "She sits down by the lockers"], ["sh172", "On the stairs"], ["sh200", "Hana, later"]]),
   },
   {
     id: "suzu", title: "Suzu Prequel", kind: "3D story", facts: "14:52 · 316 shots · generated voice",
@@ -148,11 +61,6 @@ export const reels: Reel[] = [
     id: "icons", title: "Icons reel", kind: "motion graphics sample", facts: "42 scenes",
     body: "A sample of the icon adapter, plus generators that draw things like skylines and server rooms from a seed.",
     frames: frames("icons", [["i07", "A supply chain"], ["i11", "One icon out of a wall"], ["i31", "A generated skyline"], ["i35", "Stacks of bills"], ["i37", "A generated server room"]]),
-  },
-  {
-    id: "recreate", title: "Recreate tests", kind: "learning from other videos", facts: "three tests · 0.9 to 7 seconds",
-    body: "I take a few seconds of a video I like, rebuild the movement from code and measure it against the original. These are my rebuilds, not their footage. No shot fully matches yet. The strike is from a MikoIf video, the swing copies OneLuckyBloke's timing and the type is from a motion graphics reel.",
-    frames: frames("recreate", [["s01", "A claw strike, 0.9 seconds"], ["sw01", "The hold before the swing"], ["sw02", "It goes past his face"], ["sw03", "It lands"], ["r01", "Big type"], ["r02", "A prompt typing itself"]]),
   },
 ];
 

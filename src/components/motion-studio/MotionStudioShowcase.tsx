@@ -1,12 +1,14 @@
 import Reveal from "@/components/Reveal";
 import SectionHeader from "@/components/SectionHeader";
 import { swing } from "@/data/motionStudio";
+import Channels from "./Channels";
 import Characters from "./Characters";
+import FlowStage from "./FlowStage";
 import FramePlayer from "./FramePlayer";
+import People from "./People";
 import Reels from "./Reels";
 import Skills from "./Skills";
 import StyleSwitch from "./StyleSwitch";
-import Workflow from "./Workflow";
 
 const intro = "mb-6 max-w-3xl text-[13px] leading-7 text-ink/70";
 const anchor = "scroll-mt-24";
@@ -15,20 +17,31 @@ export default function MotionStudioShowcase() {
   return (
     <div className="mt-12 space-y-24">
       <nav aria-label="On this page" className="flex flex-wrap gap-x-6 gap-y-2 border-y border-ink/15 py-4 text-[12px]">
-        {[["videos", "the videos"], ["workflow", "how a video gets made"], ["characters", "how a character gets made"], ["styles", "one story, two looks"], ["skills", "the skills"], ["app", "inside the app"]].map(([id, label]) =>
+        {[["channels", "my channels"], ["workflow", "how a video gets made"], ["people", "the characters"], ["videos", "the videos"], ["characters", "how a character gets made"], ["styles", "one story, two looks"], ["skills", "the skills"], ["app", "inside the app"]].map(([id, label]) =>
           <a key={id} href={`#${id}`} className="py-1 underline decoration-ink/30 underline-offset-4 hover:decoration-ink">{label}</a>)}
       </nav>
+
+      <section id="channels" className={anchor}>
+        <SectionHeader title="my channels" note="go watch something" />
+        <Channels />
+      </section>
+
+      <section id="workflow" className={anchor}>
+        <SectionHeader title="how a video gets made" note="it's 3D, go touch it" />
+        <p className={intro}>One shot from Beniffer, from an empty page to the export button. Every step does something, so mess with it.</p>
+        <FlowStage />
+      </section>
+
+      <section id="people" className={anchor}>
+        <SectionHeader title="the characters" note="drag to turn them" />
+        <p className={intro}>The people in my story videos. These are real 3D models, so you can spin them around, change their face and make them pose.</p>
+        <People />
+      </section>
 
       <section id="videos" className={anchor}>
         <SectionHeader title="the videos" note="scrub through them" />
         <p className={intro}>These are screenshots from the previz, the live preview I review before exporting anything. They&apos;re works in progress and samples, so you&apos;ll see some rough edges. Photos, clips and logos in the news videos belong to their owners.</p>
         <Reels />
-      </section>
-
-      <section id="workflow" className={anchor}>
-        <SectionHeader title="how a video gets made" note="pick how it starts" />
-        <p className={intro}>Sometimes I just hit record. Sometimes I only have a topic and Claude drafts a script for me to fix. After that, both go down the same road.</p>
-        <Workflow />
       </section>
 
       <section id="characters" className={anchor}>
