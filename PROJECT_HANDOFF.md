@@ -29,6 +29,7 @@ Last updated: November 7, 2026. This is a project summary, not a verbatim chat e
 - Computer Systems Servicing NC II: issued October 31, 2026; valid through October 30, 2031.
 - 15th IT Skills Olympics: University of Makati, November 4, 2026; school representative in Python Programming, participation (not a claimed placement).
 - IT Specialist — Cloud Computing, Certiport/Pearson: May 21, 2026; certificate states five-year expiry.
+- IT Specialist — Java, Certiport/Pearson: November 8, 2026; certificate states five-year expiry.
 - LoRA experience is described as hands-on experimentation creating adapters for local LLMs, not expert credentials.
 
 ## Source map
