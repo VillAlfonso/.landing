@@ -8,6 +8,8 @@ const pic = (name: string) => `/motion-studio/${name}.webp`;
 export type Reel = {
   id: string; title: string; kind: string; facts: string; body: string;
   frames: { src: string; label: string }[];
+  /** photos in the frames whose licence asks for a name */
+  credits?: { photo: string; href: string; by: string; licence?: { name: string; href: string } }[];
 };
 const frames = (key: string, list: [string, string][]) => list.map(([id, label]) => ({ src: pic(`${key}-${id}`), label }));
 
@@ -23,7 +25,7 @@ export const reels: Reel[] = [
     frames: frames("zombie", [["sh020", "The announcement"], ["sh026", "Everyone turns to the door"], ["sh013", "Hana by the window"], ["sh055", "Still at her desk"], ["sh067", "Hiding in the closet"], ["sh073", "Something slow outside"], ["sh099", "She lifts a hand"], ["sh110", "Staying alive in the dark"], ["sh127", "Out in the hallway"], ["sh145", "She sits down by the lockers"], ["sh172", "On the stairs"], ["sh200", "Hana, later"]]),
   },
   {
-    id: "suzu", title: "Suzu Prequel", kind: "3D story", facts: "14:52 · 316 shots · generated voice",
+    id: "suzu", title: "Suzu Prequel", kind: "3D story", facts: "14:45 · 316 shots · generated voice",
     body: "The night Kyu ends up as Suzu's bodyguard. One shrine on a hill, one road down and a guy who won't leave. This is the 3D original of the flat remake.",
     frames: frames("prequel", [["sh069", "The shrine at night"], ["sh055", "A delivery for Momo"], ["sh080", "Suzu and her ramen"], ["sh105", "An empty bag"], ["sh127", "He brought warm tea"], ["sh169", "Time to go"], ["sh182", "Down by bike"], ["sh211", "Through the gate"], ["sh269", "On the curb"], ["sh300", "She pulls his sleeve"]]),
   },
@@ -31,6 +33,11 @@ export const reels: Reel[] = [
     id: "nvidia", title: "Eleven Days Without Jensen Huang", kind: "news video", facts: "8:53 · 136 scenes · my own voice",
     body: "A news story told with kinetic type, charts and cutouts. No animation repeats in the whole video, because the checker won't allow it.",
     frames: frames("nvidia", [["a04", "The booth where it started"], ["b03", "A postcard from San Jose"], ["b09", "Built for video games"], ["b10", "Good at AI too"], ["b11", "Most of the world's AI"], ["b12", "$4 trillion"], ["b13", "The most valuable company"], ["b16", "It had Jensen"], ["g08", "The drop"], ["j07", "And back up"], ["j08", "One day"]]),
+    credits: [
+      { photo: "Jensen Huang", href: "https://commons.wikimedia.org/wiki/File:Jensen_Huang_Stanford_2026-04-30_010_(cropped).jpg", by: "Anderseidesvik", licence: { name: "CC BY-SA 4.0, cut out", href: "https://creativecommons.org/licenses/by-sa/4.0/" } },
+      { photo: "Earth", href: "https://commons.wikimedia.org/wiki/File:Meteosat-12-fci-march-equinox-2025-noon.jpg", by: "EUMETSAT" },
+      { photo: "Denny's sign", href: "https://commons.wikimedia.org/wiki/File:Dallas_Dennys_Diner_sign.jpg", by: "Andreas Praefcke" },
+    ],
   },
   {
     id: "buffett", title: "How Warren Buffett Really Died", kind: "news video", facts: "82 scenes · real clips cut in",
