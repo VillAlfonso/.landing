@@ -119,3 +119,9 @@ Last updated: November 7, 2026. This is a project summary, not a verbatim chat e
 - The featured card reads its image from `projectDetails.ts`, so changing `featured` is enough.
 - The repo `VillAlfonso/motion-studio` is private, so there is no source button. If it goes public, set `href` and remove `privateSource`.
 - Screenshots are the real preview app (UI version 15) running Maps reel and Zombie Crush. Nothing was exported.
+
+## Motion Studio page (December 24, 2026)
+
+- `/projects/motion-studio` has its own sections: videos, workflow, style slider, skills. Text and picture lists are in `src/data/motionStudio.ts`, components in `src/components/motion-studio/`. Other projects keep the shared layout.
+- Pictures in `public/motion-studio/` are screenshots of the previz (UI version 33). Nothing was exported.
+- Left out on purpose: Beniffer and the 3D Suzu model (designs may belong to a show), and the Nvidia and Buffett videos (photos and clips of real people).

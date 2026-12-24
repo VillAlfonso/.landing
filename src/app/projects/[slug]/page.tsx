@@ -8,6 +8,7 @@ import { projectDetails } from "@/data/projectDetails";
 import ProjectGallery, { type ShowcaseMedia } from "@/components/ProjectGallery";
 import showcaseMedia from "@/data/showcaseMedia.json";
 import PlayableGame from "@/components/PlayableGame";
+import MotionStudioShowcase from "@/components/motion-studio/MotionStudioShowcase";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -27,6 +28,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (!project || !detail) notFound();
   const source = detail.source ?? project.href;
   const media = (showcaseMedia as Record<string, ShowcaseMedia[]>)[slug] ?? [];
+  const special = slug === "motion-studio";
   const next = projects[(projects.findIndex((p) => p.slug === slug) + 1) % projects.length];
 
   return (
@@ -46,7 +48,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </Reveal>
 
       {project.playable && <PlayableGame slug={slug} title={project.title} />}
-      {media.length > 0 && <ProjectGallery media={media} title={project.title} />}
+      {special && <MotionStudioShowcase />}
+      {media.length > 0 && <div id="app" className={special ? "mt-24 scroll-mt-24" : undefined}><ProjectGallery media={media} title={project.title} /></div>}
 
       <Reveal className="mt-16 grid gap-6 border-t border-ink/15 pt-8 md:grid-cols-[220px_1fr]">
         <h2 className="font-display text-2xl uppercase">why I built it</h2>
@@ -62,12 +65,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </section>)}</div>
       </Reveal>
 
-      <Reveal className="mt-16">
+      {!special && <Reveal className="mt-16">
         <h2 className="font-display text-2xl uppercase">the workflow</h2>
         <ol className="mt-6 grid gap-0 border-y border-ink/15 sm:grid-cols-2 lg:grid-cols-4">{detail.workflow.map((step, i) => <li key={step} className="flex gap-4 p-5">
           <span className="font-hand text-2xl text-ink/40">{i + 1}.</span><p className="text-[12px] leading-6 text-ink/70">{step}</p>
         </li>)}</ol>
-      </Reveal>
+      </Reveal>}
 
       <Reveal className="mt-16 grid gap-10 md:grid-cols-2">
         <section><h2 className="font-display text-2xl uppercase">under the hood</h2><p className="mt-5 text-[13px] leading-7 text-ink/65">{detail.implementation}</p></section>

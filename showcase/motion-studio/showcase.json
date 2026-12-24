@@ -76,6 +76,41 @@
       "caption": "The same school from the hallway, with two characters blocked for a shot.",
       "role": "shot",
       "group": "3D sets"
+    },
+    {
+      "type": "image",
+      "src": "media/07-shop-studio-view.png",
+      "caption": "The studio view of The Polite Man: the whole shop set, the film camera in it, and what that camera sees in the corner.",
+      "role": "shot",
+      "group": "3D sets"
+    },
+    {
+      "type": "image",
+      "src": "media/08-gym-studio-view.png",
+      "caption": "Hold Your Breath in the studio view. Five people swing at the one in the middle and everyone has a real spot on the gym floor.",
+      "role": "shot",
+      "group": "3D sets"
+    },
+    {
+      "type": "image",
+      "src": "media/09-shelf-gag.png",
+      "caption": "The shelf has landed on the robber. The layer list on the right shows the lines that draw the shot.",
+      "role": "shot",
+      "group": "3D sets"
+    },
+    {
+      "type": "image",
+      "src": "media/10-flat-remake.png",
+      "caption": "The flat remake of the night story: cartoon people standing in the same 3D street.",
+      "role": "shot",
+      "group": "3D sets"
+    },
+    {
+      "type": "image",
+      "src": "media/11-map-build.png",
+      "caption": "A map from the maps reel where each state fills in when it is named.",
+      "role": "shot",
+      "group": "The preview"
     }
   ],
   "sections": [
@@ -85,13 +120,13 @@
     },
     {
       "heading": "Under the hood",
-      "body": "The engine, checker, and local preview server are JavaScript on Node, with three.js for layers, cameras, and 3D sets. Transcription and audio cleanup are Python. Each channel keeps its own kit of styles, templates, and adapters (maps, icons, 3D models, cutouts), so changing one look never breaks another. I built it with Claude as the coding agent, working from a written playbook of rules and approval stops."
+      "body": "The engine, checker, and local preview server are JavaScript on Node, with three.js for layers, cameras, and 3D sets. Transcription and audio cleanup are Python. Each channel keeps its own kit of styles, templates, and adapters (maps, icons, 3D models, cutouts), so changing one look never breaks another. Claude wrote most of the code. I direct it, decide how things should work, test everything in the preview and write down the rules it has to follow."
     },
     {
       "heading": "Scope & current state",
-      "body": "In active development and used for my own videos. The largest project in it so far is a 14-minute 3D story planned across 344 shots, still in progress. The source is private for now, and I am happy to walk through it on a call. These screenshots show the real preview app running sample reels and that unfinished film, not final exports."
+      "body": "In active development and used for my own videos. The largest project in it so far is a 14-minute 3D story planned across 344 shots, still in progress. The source is private for now, and I am happy to walk through it on a call. Everything here is a screenshot of the real preview app running sample reels and unfinished films, not final exports."
     }
   ],
-  "generated_at": "2026-12-22",
+  "generated_at": "2026-12-24",
   "generated_by": "showcase-kit + portfolio curation"
 }

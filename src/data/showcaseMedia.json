@@ -242,6 +242,41 @@
       "caption": "The same school from the hallway, with two characters blocked for a shot.",
       "role": "shot",
       "group": "3D sets"
+    },
+    {
+      "type": "image",
+      "src": "/showcase/media/motion-studio/07-shop-studio-view.png",
+      "caption": "The studio view of The Polite Man: the whole shop set, the film camera in it, and what that camera sees in the corner.",
+      "role": "shot",
+      "group": "3D sets"
+    },
+    {
+      "type": "image",
+      "src": "/showcase/media/motion-studio/08-gym-studio-view.png",
+      "caption": "Hold Your Breath in the studio view. Five people swing at the one in the middle and everyone has a real spot on the gym floor.",
+      "role": "shot",
+      "group": "3D sets"
+    },
+    {
+      "type": "image",
+      "src": "/showcase/media/motion-studio/09-shelf-gag.png",
+      "caption": "The shelf has landed on the robber. The layer list on the right shows the lines that draw the shot.",
+      "role": "shot",
+      "group": "3D sets"
+    },
+    {
+      "type": "image",
+      "src": "/showcase/media/motion-studio/10-flat-remake.png",
+      "caption": "The flat remake of the night story: cartoon people standing in the same 3D street.",
+      "role": "shot",
+      "group": "3D sets"
+    },
+    {
+      "type": "image",
+      "src": "/showcase/media/motion-studio/11-map-build.png",
+      "caption": "A map from the maps reel where each state fills in when it is named.",
+      "role": "shot",
+      "group": "The preview"
     }
   ],
   "prosody": [
