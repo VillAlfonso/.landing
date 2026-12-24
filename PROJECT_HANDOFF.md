@@ -122,6 +122,11 @@ Last updated: November 7, 2026. This is a project summary, not a verbatim chat e
 
 ## Motion Studio page (December 24, 2026)
 
-- `/projects/motion-studio` has its own sections: videos, workflow, style slider, skills. Text and picture lists are in `src/data/motionStudio.ts`, components in `src/components/motion-studio/`. Other projects keep the shared layout.
+- `/projects/motion-studio` has its own sections: channels, the 3D flow, characters, videos, how a character gets made, style slider, skills. Text and picture lists are in `src/data/motionStudio.ts` and `src/data/motionFlow.ts`, components in `src/components/motion-studio/`. Other projects keep the shared layout.
+- quert asked for two highlights at the top: the two YouTube links first (this page only, not the homepage or contact page), then the 3D flow. Nothing on the page says the channels' videos came from Motion Studio.
+- The flow (`FlowStage.tsx`, `three/flowScene.ts`) is three.js, loaded only when it gets close to the screen and paused when it leaves. Its words, times and shot lines are the real opening of Beniffer (`src/data/benifferOpening.ts`). There is no audio on purpose.
+- `public/motion-studio/people/` has web copies of the baked Beniffer, Suzu, Hana and Kyu models (GLB with meshopt and webp, about 20,000 triangles each) and ten drawn faces each. Moves are computed in `three/person.ts`. Without WebGL both 3D sections fall back to pictures.
+- The recreate tests were on the page for a few hours and came off because quert asked. Do not add them back.
 - Pictures in `public/motion-studio/` are screenshots of the previz (UI version 33). Nothing was exported.
-- Left out on purpose: Beniffer and the 3D Suzu model (designs may belong to a show), and the Nvidia and Buffett videos (photos and clips of real people).
+- Beniffer, 3D Suzu and the Nvidia and Buffett videos were left out at first and added the same day because quert asked for them.
+- The character section uses screenshots of the character creator (`creator-*` and `face-*` in `public/motion-studio/`).

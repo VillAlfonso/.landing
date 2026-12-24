@@ -5,104 +5,44 @@
  */
 const pic = (name: string) => `/motion-studio/${name}.webp`;
 
-export type StartPath = "voice" | "script";
-export type FlowStep = {
-  id: string;
-  title: string;
-  who: string;
-  body: string;
-  /** where the studio waits for my OK */
-  stop?: string;
-  outLabel: string;
-  out: string;
-  image?: string;
-  imageAlt?: string;
-  only?: StartPath;
-};
-
-export const startPaths: { id: StartPath; label: string; hint: string }[] = [
-  { id: "voice", label: "I record my voice first", hint: "I already know what I want to say" },
-  { id: "script", label: "Claude drafts the script first", hint: "I only have a topic" },
-];
-
-export const flowSteps: FlowStep[] = [
-  {
-    id: "research", only: "script", title: "Research the topic", who: "Claude + a cheaper helper model",
-    body: "I give it a topic and a channel. A small helper model gathers and saves the sources so the main one doesn't waste usage on it. Every claim gets a grade from A to D, and competing explanations are weighed against each other.",
-    stop: "I read the one-page brief and pick the angle.",
-    outLabel: "what comes out", out: "brief.md\nsources.json   claims graded A to D, quotes checked",
-  },
-  {
-    id: "script", only: "script", title: "Draft the script", who: "Claude, with my scripting prompt",
-    body: "Claude writes from the brief using a prompt I wrote. It maps out the sections, then writes one section at a time. If a real clip would say it better, the script marks the spot.",
-    stop: "I OK each section before it writes the next one.",
-    outLabel: "what comes out", out: "script.txt\n[CLIP] lines where a real clip should play",
-  },
-  {
-    id: "record", title: "Record the narration", who: "Me",
-    body: "I read it into a mic. Bad takes and long pauses are fine because the next step deals with them. For quick tests I sometimes use a generated voice that runs on my PC.",
-    outLabel: "what goes in", out: "input/narration.wav\ninput/script.txt",
-  },
-  {
-    id: "transcribe", title: "Clean it and time every word", who: "Python + Whisper on my GPU",
-    body: "The studio cleans up the noise and room sound, then Whisper large-v3 gives every word a start and end time. Dead air over a second gets cut down to a natural pause. It also compares what I said with the script.",
-    stop: "I check the differences before anything gets drawn.",
-    outLabel: "what comes out", out: "transcript.txt\nwords.json        a time for every word\nscript-check.md   what I said vs what I wrote",
-  },
-  {
-    id: "adapters", title: "Fetch what the video needs", who: "Channel adapters + a helper model",
-    body: "Each channel turns on its own adapters. They can cut a person out of a photo, screenshot the page a claim came from, draw a real map or pull the exact seconds of a clip. A 3D story channel uses its own sets and characters instead.",
-    outLabel: "example", out: "cutout   evidence   clips   map animation\nicons    motion presets     3D models",
-    image: pic("maps-r05"), imageAlt: "A map scene showing the real distance between Santa Clara and Singapore",
-  },
-  {
-    id: "compose", title: "Plan the whole video as text", who: "Claude",
-    body: "Everything hangs on this step. The whole video is a text file with one line per shot. The line says where we are, what lens, who is in it and which words start it. If a shot is wrong, I change one line.",
-    outLabel: "a real line from The Polite Man",
-    out: "SH016 @10 | shot shopin spot=line size=fs angle=eye\nlens=35 move=static cast=\"L11:c T07:c\" cam=lock\n| state-chip \"SORRY\" count=2 hue=teal",
-    image: pic("polite-sh016"), imageAlt: "The shot that line draws: a polite man bows to a robber holding a huge hammer",
-  },
-  {
-    id: "check", title: "Check it before I look", who: "Code",
-    body: "A checker goes through the plan and complains about broken timing, repeated animations, text off the edge and shots that are too short. A 3D story also gets a sweep that asks if everyone and everything in the plan is really on screen.",
-    outLabel: "the checker on The Polite Man", out: "38 scenes, 80 layers, 1:03.6\nwarn  SH015: 0.60 s is very short\n0 errors, 2 warnings",
-  },
-  {
-    id: "previz", title: "Watch it in the previz", who: "Me",
-    body: "The previz is the whole video running live in the browser, before any export. I can fly around the 3D set, move the camera, pose people, recolor a section or open the code of any layer. If something bugs me, I draw a box on it and leave a note.",
-    stop: "Nothing goes further until I say it's good.",
-    outLabel: "what I see", out: "3D set + the film camera's view\ntimeline, layers, palette, notes, sound",
-    image: "/showcase/media/motion-studio/07-shop-studio-view.png", imageAlt: "The previz showing a 3D shop set, the film camera view in the corner and the layer list",
-  },
-  {
-    id: "changes", title: "Fix only what I pointed at", who: "Claude",
-    body: "Each note knows its shot and its layer, so Claude edits that exact line and leaves the rest alone. Then it goes back through the checker and back to me. This loop runs as many times as it needs to.",
-    outLabel: "the loop", out: "note  >  edit the line  >  check  >  previz",
-  },
-  {
-    id: "export", title: "Export", who: "Only me",
-    body: "Claude is not allowed to press this button. When I'm happy, I export in 2K or 4K. The frames go through FFmpeg on my GPU and the voice, music and sounds get mixed in.",
-    stop: "I press Export. Nobody else does.",
-    outLabel: "what comes out", out: "2560 x 1440 or 3840 x 2160, 30 fps",
-  },
-  {
-    id: "grow", title: "Keep the good parts", who: "Claude, when I say the video is done",
-    body: "New pieces made for a video move into that channel's kit, so the next one starts with more to work with. Channels never share a look, so changing one can't break another.",
-    outLabel: "where it goes", out: "channels/<channel>/style/templates",
-  },
-];
-
 export type Reel = {
   id: string; title: string; kind: string; facts: string; body: string;
   frames: { src: string; label: string }[];
+  /** photos in the frames whose licence asks for a name */
+  credits?: { photo: string; href: string; by: string; licence?: { name: string; href: string } }[];
 };
 const frames = (key: string, list: [string, string][]) => list.map(([id, label]) => ({ src: pic(`${key}-${id}`), label }));
 
 export const reels: Reel[] = [
   {
+    id: "beniffer", title: "Beniffer", kind: "3D story", facts: "11:08 · 237 scenes · generated voice",
+    body: "A fan what-if inspired by Tenkai Knights. A new girl sits on the climbing tower every day and says everything is boring. The whole town is code: the street, the park, the arcade and a ramen stand.",
+    frames: frames("beniffer", [["sh001", "The first time he sees her"], ["sh005", "The red headband"], ["sh010", "Same tower every day"], ["sh019", "He climbs up"], ["sh069", "The arcade"], ["sh121", "He found her brick"], ["sh147", "Ramen under the bridge"], ["sh156", "Watching the sunset"], ["sh163", "\"Don't tell anyone\""]]),
+  },
+  {
     id: "zombie", title: "Zombie Crush", kind: "3D story", facts: "14:45 · 344 shots · my own voice",
     body: "The biggest one so far. A boy tries to save his crush from a zombie outbreak at school. The school is one 3D set built in code and the light follows the time of day. Still being worked on.",
     frames: frames("zombie", [["sh020", "The announcement"], ["sh026", "Everyone turns to the door"], ["sh013", "Hana by the window"], ["sh055", "Still at her desk"], ["sh067", "Hiding in the closet"], ["sh073", "Something slow outside"], ["sh099", "She lifts a hand"], ["sh110", "Staying alive in the dark"], ["sh127", "Out in the hallway"], ["sh145", "She sits down by the lockers"], ["sh172", "On the stairs"], ["sh200", "Hana, later"]]),
+  },
+  {
+    id: "suzu", title: "Suzu Prequel", kind: "3D story", facts: "14:45 · 316 shots · generated voice",
+    body: "The night Kyu ends up as Suzu's bodyguard. One shrine on a hill, one road down and a guy who won't leave. This is the 3D original of the flat remake.",
+    frames: frames("prequel", [["sh069", "The shrine at night"], ["sh055", "A delivery for Momo"], ["sh080", "Suzu and her ramen"], ["sh105", "An empty bag"], ["sh127", "He brought warm tea"], ["sh169", "Time to go"], ["sh182", "Down by bike"], ["sh211", "Through the gate"], ["sh269", "On the curb"], ["sh300", "She pulls his sleeve"]]),
+  },
+  {
+    id: "nvidia", title: "Eleven Days Without Jensen Huang", kind: "news video", facts: "8:53 · 136 scenes · my own voice",
+    body: "A news story told with kinetic type, charts and cutouts. No animation repeats in the whole video, because the checker won't allow it.",
+    frames: frames("nvidia", [["a04", "The booth where it started"], ["b03", "A postcard from San Jose"], ["b09", "Built for video games"], ["b10", "Good at AI too"], ["b11", "Most of the world's AI"], ["b12", "$4 trillion"], ["b13", "The most valuable company"], ["b16", "It had Jensen"], ["g08", "The drop"], ["j07", "And back up"], ["j08", "One day"]]),
+    credits: [
+      { photo: "Jensen Huang", href: "https://commons.wikimedia.org/wiki/File:Jensen_Huang_Stanford_2026-04-30_010_(cropped).jpg", by: "Anderseidesvik", licence: { name: "CC BY-SA 4.0, cut out", href: "https://creativecommons.org/licenses/by-sa/4.0/" } },
+      { photo: "Earth", href: "https://commons.wikimedia.org/wiki/File:Meteosat-12-fci-march-equinox-2025-noon.jpg", by: "EUMETSAT" },
+      { photo: "Denny's sign", href: "https://commons.wikimedia.org/wiki/File:Dallas_Dennys_Diner_sign.jpg", by: "Andreas Praefcke" },
+    ],
+  },
+  {
+    id: "buffett", title: "How Warren Buffett Really Died", kind: "news video", facts: "82 scenes · real clips cut in",
+    body: "This one mixes glowing 3D people with photos, documents and short clips from real interviews. The studio cuts each clip into the narration and moves everything after it.",
+    frames: frames("buffett", [["a05", "Warren Buffett, 1930 to 2026"], ["a04", "Working, then stopped"], ["a09", "The crowd in Omaha"], ["a10", "The successor"], ["a12", "Five minute warning"], ["c01", "A real clip, from CNBC"], ["a21", "95 years"], ["a26", "A new CEO"], ["a34", "A walk"], ["a40", "The office"], ["a60", "Charlie Munger"]]),
   },
   {
     id: "polite", title: "The Polite Man", kind: "3D comedy", facts: "1:03 · 38 shots · generated voice",
@@ -188,3 +128,20 @@ export const helpers = [
   { name: "motion prep", model: "Haiku", job: "runs the cutouts, evidence and clips" },
   { name: "motion fixer", model: "Sonnet", job: "fixes what the checker complains about" },
 ];
+
+/** How a character gets made, shown with the villain of the Suzu story */
+export const characterSteps = [
+  { title: "Start from a flat drawing", body: "One picture, arms out, no face. That makes it easier to turn into a clean 3D model, and the face gets drawn later anyway.", image: pic("creator-drawing"), alt: "A flat drawing of Kyu with his arms out and a blank face" },
+  { title: "Turn it into a body", body: "Tripo turns a picture into a 3D model and it gets a skeleton so it can move. I don't make a new model for every person. A few base bodies cover most of them.", image: pic("creator-body-1"), alt: "The character creator with a base body and every slider in the middle" },
+  { title: "Push the sliders", body: "Same body, different person. Height, weight, head size, shoulders and more. This is the villain from the Suzu story, who had to be tall and heavy.", image: pic("creator-body-2"), alt: "The same body made taller and much heavier with the sliders" },
+  { title: "Dress them", body: "Shirts, trousers, shoes and hair are separate pieces that stretch with the body. Colors, patterns and sleeve length are changed by code.", image: pic("creator-body-3"), alt: "The heavy character wearing a tan button shirt, trousers and boots" },
+  { title: "Draw the face", body: "The face isn't modeled. It's a drawing stuck to the head, so eyes, brows and mouth can be moved and swapped. They blink and talk too.", image: pic("creator-face"), alt: "Suzu's face up close beside the sliders for eyes and the list of expressions" },
+  { title: "Bake them into the story", body: "One button saves the character for the previz. From then on a shot only has to say who is there and what they're doing.", image: pic("prequel-sh169"), alt: "Kyu taking Suzu by the wrist in a finished shot" },
+];
+
+const moods = ["neutral", "laugh", "smug", "sleepy", "surprised", "shocked", "sad", "crying", "angry"];
+export const faceMoods = moods;
+export const faces = [
+  { id: "suzu", name: "Suzu", count: 123 },
+  { id: "beni", name: "Beniffer", count: 111 },
+].map((c) => ({ ...c, src: (mood: string) => pic(`face-${c.id}-${mood}`) }));

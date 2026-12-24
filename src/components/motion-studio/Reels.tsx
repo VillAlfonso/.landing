@@ -26,6 +26,18 @@ export default function Reels() {
           <h3 className="mt-2 font-display text-3xl uppercase">{reel.title}</h3>
           <p className="mt-2 text-[12px] text-ink/60">{reel.facts}</p>
           <p className="mt-4 text-[13px] leading-7 text-ink/70">{reel.body}</p>
+          {reel.credits && (
+            <p className="mt-4 text-[11px] leading-5 text-ink/60">
+              Photos:{" "}
+              {reel.credits.map((c, i) => (
+                <span key={c.href}>
+                  {i > 0 && ", "}
+                  <a href={c.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{c.photo}</a> by {c.by}
+                  {c.licence && <> (<a href={c.licence.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{c.licence.name}</a>)</>}
+                </span>
+              ))}
+            </p>
+          )}
         </div>
       </div>
     </div>
