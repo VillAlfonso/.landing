@@ -1,9 +1,11 @@
 import * as THREE from "three";
-import { calm, Person, shotLight, type Move, type PersonId } from "./person";
+import { Pace } from "./pace";
+import { calm, OUTLINES, Person, shotLight, type Move, type PersonId } from "./person";
 
 /** One character on a small stage that can be turned, for the people section. Import it lazily. */
 export class ViewerScene {
   private readonly renderer: THREE.WebGLRenderer;
+  private readonly pace: Pace;
   private readonly scene = new THREE.Scene();
   private readonly camera = new THREE.PerspectiveCamera(26, 1, 0.1, 30);
   private readonly light = shotLight();
@@ -27,6 +29,8 @@ export class ViewerScene {
 
   constructor(private readonly canvas: HTMLCanvasElement) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "low-power" });
+    this.pace = new Pace(this.renderer);
+    this.camera.layers.enable(OUTLINES);
     this.scene.background = this.paper;
     this.disc.rotation.x = this.edge.rotation.x = -Math.PI / 2;
     this.disc.position.y = -0.006; this.edge.position.y = -0.004;
@@ -74,18 +78,19 @@ export class ViewerScene {
   resize() {
     const w = this.canvas.clientWidth, h = this.canvas.clientHeight;
     if (!w || !h) return;
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.setPixelRatio(this.pace.ratio);
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h; this.camera.updateProjectionMatrix();
     this.draw();
   }
-  start() { if (this.running || this.gone) return; this.running = true; this.last = performance.now(); this.frame = requestAnimationFrame(this.tick); }
+  start() { if (this.running || this.gone) return; this.running = true; this.last = performance.now(); this.pace.restart(); this.frame = requestAnimationFrame(this.tick); }
   stop() { this.running = false; cancelAnimationFrame(this.frame); }
   private readonly onLost = (e: Event) => { e.preventDefault(); this.stop(); };
   private readonly onBack = () => this.start();
   private readonly tick = (now: number) => {
     if (!this.running) return;
     this.frame = requestAnimationFrame(this.tick);
+    if (!this.pace.ready(now)) return;
     const dt = Math.min(0.05, (now - this.last) / 1000);
     this.last = now;
     this.render(dt);

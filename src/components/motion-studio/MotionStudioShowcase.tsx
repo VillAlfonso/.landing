@@ -28,7 +28,7 @@ export default function MotionStudioShowcase() {
 
       <section id="workflow" className={anchor}>
         <SectionHeader title="how a video gets made" note="it's 3D, go touch it" />
-        <p className={intro}>One shot from Beniffer, from an empty page to the export button. Every step does something, so mess with it.</p>
+        <p className={intro}>One shot from Beniffer, from an empty page to the export button. Tap any of the 8 steps. They all do something, so mess with it.</p>
         <FlowStage />
       </section>
 

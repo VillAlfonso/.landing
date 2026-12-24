@@ -57,6 +57,9 @@ function model(id: PersonId) {
   return p;
 }
 
+/** The layer the ink lines are on, so a small view can leave them out. */
+export const OUTLINES = 1;
+
 const textures = new THREE.TextureLoader();
 const faces = new Map<string, Promise<THREE.Texture>>();
 function face(id: PersonId, name: string) {
@@ -122,6 +125,7 @@ export class Person {
       outline.position.copy(s.position); outline.quaternion.copy(s.quaternion); outline.scale.copy(s.scale);
       outline.bind(s.skeleton, s.bindMatrix);
       outline.frustumCulled = false;
+      outline.layers.set(OUTLINES);
       s.parent!.add(outline);
     }
     this.prepare();

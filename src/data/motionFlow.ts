@@ -7,22 +7,22 @@ export const channels = [
   { handle: "@Kyuweiii", href: "https://www.youtube.com/@Kyuweiii" },
 ];
 
-export const flow: { id: StepId; short: string; title: string; who: string; body: string }[] = [
-  { id: "script", short: "script", title: "Fight over the script", who: "Claude writes, I judge",
+export const flow: { id: StepId; short: string; title: string; who: string; /** its colour, light enough for black text in both themes */ color: string; body: string }[] = [
+  { id: "script", short: "script", title: "Fight over the script", who: "Claude writes, I judge", color: "#f4c95d",
     body: "Claude writes a script knowing what the studio can and can't draw, plus the scripting skills we've built up. If it isn't good enough I send it back, say what's wrong, and that turns into a skill so it doesn't happen again. It goes round until I think it's excellent." },
-  { id: "voice", short: "voice", title: "Give it a voice", who: "Me, or Qwen3-TTS",
+  { id: "voice", short: "voice", title: "Give it a voice", who: "Me, or Qwen3-TTS", color: "#f59e6c",
     body: "I read the script out loud and record it. If I don't feel like recording, Qwen3-TTS reads it on my PC instead. Beniffer uses the generated one." },
-  { id: "words", short: "timing", title: "Time every word", who: "Whisper on my GPU",
+  { id: "words", short: "timing", title: "Time every word", who: "Whisper on my GPU", color: "#f28b94",
     body: "Whisper listens to the whole thing and writes down when each word starts and ends, in milliseconds. Everything on screen hangs on these numbers later. These are the real ones from the opening of Beniffer." },
-  { id: "compose", short: "composer", title: "Chop it into shots", who: "The composer",
+  { id: "compose", short: "composer", title: "Chop it into shots", who: "The composer", color: "#f29ac7",
     body: "The composer cuts the transcript, the voice and the times into blocks called SH. Then it directs each one: where we are, the lens, the light, who is there and what they do. One line per shot. Pick a block to read its real line." },
-  { id: "build", short: "build", title: "Build what it says", who: "Claude + three.js",
+  { id: "build", short: "build", title: "Build what it says", who: "Claude + three.js", color: "#b9a3f0",
     body: "Claude follows the composer's lines and builds the scene in code. For a story the background goes first, then the people and what they do. This street is a small copy I had made for this page. Beniffer and Kyu are the actual models." },
-  { id: "previz", short: "previz", title: "Step into the previz", who: "Me",
+  { id: "previz", short: "previz", title: "Step into the previz", who: "Me", color: "#8fb8f5",
     body: "I go through it shot by shot and move people around like in Blender. If I don't like how someone walks, I possess them like in Minecraft and walk it myself. Try it. Drag someone, or possess them and act out the shot." },
-  { id: "change", short: "changes", title: "Change what's off", who: "Me, or Claude",
+  { id: "change", short: "changes", title: "Change what's off", who: "Me, or Claude", color: "#74cfc4",
     body: "Some things I change myself in the previz. For the rest I leave a note on the shot and Claude edits that one line. The scene follows the line, so nothing else moves." },
-  { id: "export", short: "export", title: "Export it", who: "Only me",
+  { id: "export", short: "export", title: "Export it", who: "Only me", color: "#9ad582",
     body: "When I'm happy with it I export, up to 4K. Claude isn't allowed to press this one. The frames go through my GPU and the voice and sounds get mixed in." },
 ];
 
