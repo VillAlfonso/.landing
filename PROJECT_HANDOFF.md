@@ -124,4 +124,5 @@ Last updated: November 7, 2026. This is a project summary, not a verbatim chat e
 
 - `/projects/motion-studio` has its own sections: videos, workflow, style slider, skills. Text and picture lists are in `src/data/motionStudio.ts`, components in `src/components/motion-studio/`. Other projects keep the shared layout.
 - Pictures in `public/motion-studio/` are screenshots of the previz (UI version 33). Nothing was exported.
-- Left out on purpose: Beniffer and the 3D Suzu model (designs may belong to a show), and the Nvidia and Buffett videos (photos and clips of real people).
+- Beniffer, 3D Suzu, the Nvidia and Buffett videos and the recreate tests were left out at first and added the same day because quert asked for them. The recreate stills are Motion Studio's own rebuilds, not the original creators' frames.
+- The character section uses screenshots of the character creator (`creator-*` and `face-*` in `public/motion-studio/`).

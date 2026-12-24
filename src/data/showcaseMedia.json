@@ -277,6 +277,20 @@
       "caption": "A map from the maps reel where each state fills in when it is named.",
       "role": "shot",
       "group": "The preview"
+    },
+    {
+      "type": "image",
+      "src": "/showcase/media/motion-studio/12-character-creator.png",
+      "caption": "The character creator. The same base body with height and weight pushed up for a villain.",
+      "role": "shot",
+      "group": "Character creator"
+    },
+    {
+      "type": "image",
+      "src": "/showcase/media/motion-studio/13-character-face.png",
+      "caption": "Suzu's face in the character creator, with sliders for the eyes and a list of expressions.",
+      "role": "shot",
+      "group": "Character creator"
     }
   ],
   "prosody": [

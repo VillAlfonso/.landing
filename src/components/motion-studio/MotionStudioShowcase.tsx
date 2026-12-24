@@ -1,6 +1,7 @@
 import Reveal from "@/components/Reveal";
 import SectionHeader from "@/components/SectionHeader";
 import { swing } from "@/data/motionStudio";
+import Characters from "./Characters";
 import FramePlayer from "./FramePlayer";
 import Reels from "./Reels";
 import Skills from "./Skills";
@@ -14,13 +15,13 @@ export default function MotionStudioShowcase() {
   return (
     <div className="mt-12 space-y-24">
       <nav aria-label="On this page" className="flex flex-wrap gap-x-6 gap-y-2 border-y border-ink/15 py-4 text-[12px]">
-        {[["videos", "the videos"], ["workflow", "how a video gets made"], ["styles", "one story, two looks"], ["skills", "the skills"], ["app", "inside the app"]].map(([id, label]) =>
+        {[["videos", "the videos"], ["workflow", "how a video gets made"], ["characters", "how a character gets made"], ["styles", "one story, two looks"], ["skills", "the skills"], ["app", "inside the app"]].map(([id, label]) =>
           <a key={id} href={`#${id}`} className="py-1 underline decoration-ink/30 underline-offset-4 hover:decoration-ink">{label}</a>)}
       </nav>
 
       <section id="videos" className={anchor}>
         <SectionHeader title="the videos" note="scrub through them" />
-        <p className={intro}>These are screenshots from the previz, the live preview I review before exporting anything. They&apos;re works in progress and samples, so you&apos;ll see some rough edges.</p>
+        <p className={intro}>These are screenshots from the previz, the live preview I review before exporting anything. They&apos;re works in progress and samples, so you&apos;ll see some rough edges. Photos, clips and logos in the news videos belong to their owners.</p>
         <Reels />
       </section>
 
@@ -28,6 +29,12 @@ export default function MotionStudioShowcase() {
         <SectionHeader title="how a video gets made" note="pick how it starts" />
         <p className={intro}>Sometimes I just hit record. Sometimes I only have a topic and Claude drafts a script for me to fix. After that, both go down the same road.</p>
         <Workflow />
+      </section>
+
+      <section id="characters" className={anchor}>
+        <SectionHeader title="how a character gets made" note="in the character creator" />
+        <p className={intro}>The 3D people come out of a small character creator I had built for the studio. It runs in the browser like everything else.</p>
+        <Characters />
       </section>
 
       <section id="styles" className={anchor}>

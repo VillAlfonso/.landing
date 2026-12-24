@@ -105,6 +105,26 @@ export const reels: Reel[] = [
     frames: frames("zombie", [["sh020", "The announcement"], ["sh026", "Everyone turns to the door"], ["sh013", "Hana by the window"], ["sh055", "Still at her desk"], ["sh067", "Hiding in the closet"], ["sh073", "Something slow outside"], ["sh099", "She lifts a hand"], ["sh110", "Staying alive in the dark"], ["sh127", "Out in the hallway"], ["sh145", "She sits down by the lockers"], ["sh172", "On the stairs"], ["sh200", "Hana, later"]]),
   },
   {
+    id: "beniffer", title: "Beniffer", kind: "3D story", facts: "11:08 · 237 scenes · generated voice",
+    body: "A fan what-if inspired by Tenkai Knights. A new girl sits on the climbing tower every day and says everything is boring. The whole town is code: the street, the park, the arcade and a ramen stand.",
+    frames: frames("beniffer", [["sh001", "The first time he sees her"], ["sh005", "The red headband"], ["sh010", "Same tower every day"], ["sh019", "He climbs up"], ["sh069", "The arcade"], ["sh121", "He found her brick"], ["sh147", "Ramen under the bridge"], ["sh156", "Watching the sunset"], ["sh163", "\"Don't tell anyone\""]]),
+  },
+  {
+    id: "suzu", title: "Suzu Prequel", kind: "3D story", facts: "14:52 · 316 shots · generated voice",
+    body: "The night Kyu ends up as Suzu's bodyguard. One shrine on a hill, one road down and a guy who won't leave. This is the 3D original of the flat remake.",
+    frames: frames("prequel", [["sh069", "The shrine at night"], ["sh055", "A delivery for Momo"], ["sh080", "Suzu and her ramen"], ["sh105", "An empty bag"], ["sh127", "He brought warm tea"], ["sh169", "Time to go"], ["sh182", "Down by bike"], ["sh211", "Through the gate"], ["sh269", "On the curb"], ["sh300", "She pulls his sleeve"]]),
+  },
+  {
+    id: "nvidia", title: "Eleven Days Without Jensen Huang", kind: "news video", facts: "8:53 · 136 scenes · my own voice",
+    body: "A news story told with kinetic type, charts and cutouts. No animation repeats in the whole video, because the checker won't allow it.",
+    frames: frames("nvidia", [["a04", "The booth where it started"], ["b03", "A postcard from San Jose"], ["b09", "Built for video games"], ["b10", "Good at AI too"], ["b11", "Most of the world's AI"], ["b12", "$4 trillion"], ["b13", "The most valuable company"], ["b16", "It had Jensen"], ["g08", "The drop"], ["j07", "And back up"], ["j08", "One day"]]),
+  },
+  {
+    id: "buffett", title: "How Warren Buffett Really Died", kind: "news video", facts: "82 scenes · real clips cut in",
+    body: "This one mixes glowing 3D people with photos, documents and short clips from real interviews. The studio cuts each clip into the narration and moves everything after it.",
+    frames: frames("buffett", [["a05", "Warren Buffett, 1930 to 2026"], ["a04", "Working, then stopped"], ["a09", "The crowd in Omaha"], ["a10", "The successor"], ["a12", "Five minute warning"], ["c01", "A real clip, from CNBC"], ["a21", "95 years"], ["a26", "A new CEO"], ["a34", "A walk"], ["a40", "The office"], ["a60", "Charlie Munger"]]),
+  },
+  {
     id: "polite", title: "The Polite Man", kind: "3D comedy", facts: "1:03 · 38 shots · generated voice",
     body: "A man walks into a robbery to return an umbrella. I made this to test fast gags, falling people and two hands on one hammer.",
     frames: frames("polite", [["sh001", "He walks to the shop"], ["sh002", "Into a robbery"], ["sh007", "The lookout leans on the door"], ["sh008", "He opens the door"], ["sh013", "He gets in line"], ["sh016", "He bows to apologise"], ["sh020", "He helps pull the hammer out"], ["sh022", "It comes out all at once"], ["sh025", "A second robber"], ["sh028", "Thanks, says the robber"], ["sh036", "It starts to rain"], ["sh037", "Somebody is missing an umbrella"]]),
@@ -128,6 +148,11 @@ export const reels: Reel[] = [
     id: "icons", title: "Icons reel", kind: "motion graphics sample", facts: "42 scenes",
     body: "A sample of the icon adapter, plus generators that draw things like skylines and server rooms from a seed.",
     frames: frames("icons", [["i07", "A supply chain"], ["i11", "One icon out of a wall"], ["i31", "A generated skyline"], ["i35", "Stacks of bills"], ["i37", "A generated server room"]]),
+  },
+  {
+    id: "recreate", title: "Recreate tests", kind: "learning from other videos", facts: "three tests · 0.9 to 7 seconds",
+    body: "I take a few seconds of a video I like, rebuild the movement from code and measure it against the original. These are my rebuilds, not their footage. No shot fully matches yet. The strike is from a MikoIf video, the swing copies OneLuckyBloke's timing and the type is from a motion graphics reel.",
+    frames: frames("recreate", [["s01", "A claw strike, 0.9 seconds"], ["sw01", "The hold before the swing"], ["sw02", "It goes past his face"], ["sw03", "It lands"], ["r01", "Big type"], ["r02", "A prompt typing itself"]]),
   },
 ];
 
@@ -188,3 +213,20 @@ export const helpers = [
   { name: "motion prep", model: "Haiku", job: "runs the cutouts, evidence and clips" },
   { name: "motion fixer", model: "Sonnet", job: "fixes what the checker complains about" },
 ];
+
+/** How a character gets made, shown with the villain of the Suzu story */
+export const characterSteps = [
+  { title: "Start from a flat drawing", body: "One picture, arms out, no face. That makes it easier to turn into a clean 3D model, and the face gets drawn later anyway.", image: pic("creator-drawing"), alt: "A flat drawing of Kyu with his arms out and a blank face" },
+  { title: "Turn it into a body", body: "Tripo turns a picture into a 3D model and it gets a skeleton so it can move. I don't make a new model for every person. A few base bodies cover most of them.", image: pic("creator-body-1"), alt: "The character creator with a base body and every slider in the middle" },
+  { title: "Push the sliders", body: "Same body, different person. Height, weight, head size, shoulders and more. This is the villain from the Suzu story, who had to be tall and heavy.", image: pic("creator-body-2"), alt: "The same body made taller and much heavier with the sliders" },
+  { title: "Dress them", body: "Shirts, trousers, shoes and hair are separate pieces that stretch with the body. Colors, patterns and sleeve length are changed by code.", image: pic("creator-body-3"), alt: "The heavy character wearing a tan button shirt, trousers and boots" },
+  { title: "Draw the face", body: "The face isn't modeled. It's a drawing stuck to the head, so eyes, brows and mouth can be moved and swapped. They blink and talk too.", image: pic("creator-face"), alt: "Suzu's face up close beside the sliders for eyes and the list of expressions" },
+  { title: "Bake them into the story", body: "One button saves the character for the previz. From then on a shot only has to say who is there and what they're doing.", image: pic("prequel-sh169"), alt: "Kyu taking Suzu by the wrist in a finished shot" },
+];
+
+const moods = ["neutral", "laugh", "smug", "sleepy", "surprised", "shocked", "sad", "crying", "angry"];
+export const faceMoods = moods;
+export const faces = [
+  { id: "suzu", name: "Suzu", count: 123 },
+  { id: "beni", name: "Beniffer", count: 111 },
+].map((c) => ({ ...c, src: (mood: string) => pic(`face-${c.id}-${mood}`) }));

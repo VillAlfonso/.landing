@@ -111,6 +111,20 @@
       "caption": "A map from the maps reel where each state fills in when it is named.",
       "role": "shot",
       "group": "The preview"
+    },
+    {
+      "type": "image",
+      "src": "media/12-character-creator.png",
+      "caption": "The character creator. The same base body with height and weight pushed up for a villain.",
+      "role": "shot",
+      "group": "Character creator"
+    },
+    {
+      "type": "image",
+      "src": "media/13-character-face.png",
+      "caption": "Suzu's face in the character creator, with sliders for the eyes and a list of expressions.",
+      "role": "shot",
+      "group": "Character creator"
     }
   ],
   "sections": [
@@ -124,7 +138,7 @@
     },
     {
       "heading": "Scope & current state",
-      "body": "In active development and used for my own videos. The largest project in it so far is a 14-minute 3D story planned across 344 shots, still in progress. The source is private for now, and I am happy to walk through it on a call. Everything here is a screenshot of the real preview app running sample reels and unfinished films, not final exports."
+      "body": "In active development and used for my own videos. The largest project in it so far is a 14-minute 3D story planned across 344 shots, still in progress. The source is private for now, and I am happy to walk through it on a call. Everything here is a screenshot of the real preview app or the character creator, running sample reels and unfinished films, not final exports."
     }
   ],
   "generated_at": "2026-12-24",
