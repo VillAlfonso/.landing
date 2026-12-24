@@ -22,6 +22,15 @@ export type Badge = {
 
 export const achievements = [
   {
+    title: "IT Specialist: Java",
+    issuer: "Certiport · Pearson",
+    date: "November 8, 2026",
+    summary: "Completed the Information Technology Specialist certification requirements in Java, covering recognizing, writing, and debugging Java code that solves a problem.",
+    note: "Foundational certification · expires November 2031",
+    preview: "/certificates/it-specialist-java.png",
+    pdf: "/certificates/it-specialist-java.pdf",
+  },
+  {
     title: "Computer Systems Servicing NC II",
     issuer: "TESDA",
     date: "October 31, 2026",
@@ -70,6 +79,12 @@ export const education: Education[] = [
 ];
 
 export const badges: Badge[] = [
+  {
+    name: "IT Specialist - Java",
+    issuer: "Certiport, a Pearson VUE business",
+    href: "https://www.credly.com/badges/c51f449c-312b-4e6c-b7e0-b450c60e323c/public_url",
+    image: "https://images.credly.com/images/5321708b-1e31-4705-97b0-df8a929ef89b/ITS-Badges_Java_1200px.png",
+  },
   {
     name: "Operating Systems Basics",
     issuer: "Cisco",

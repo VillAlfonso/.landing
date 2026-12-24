@@ -79,6 +79,13 @@ export default function Home() {
           <p className="mt-7 text-[13px] text-ink/60">
             <a href={`mailto:${profile.email}`} className="break-all underline decoration-ink/30 underline-offset-4 hover:text-ink">{profile.email}</a>
           </p>
+          <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-ink/60">
+            {profile.socials
+              .filter((s) => s.href.includes("youtube.com"))
+              .map((s) => (
+                <a key={s.href} href={s.href} target="_blank" rel="noreferrer" className="underline decoration-ink/30 underline-offset-4 hover:text-ink">{s.label}</a>
+              ))}
+          </p>
         </Reveal>
       </section>
     </div>
