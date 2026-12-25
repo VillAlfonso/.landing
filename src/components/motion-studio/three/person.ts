@@ -8,7 +8,7 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import * as SkeletonUtils from "three/addons/utils/SkeletonUtils.js";
 
 export type PersonId = "beniffer" | "suzu" | "hana" | "kyu";
-export type Move = "idle" | "walk" | "run" | "look" | "twirl" | "wave" | "hips" | "cross";
+export type Move = "idle" | "walk" | "run" | "look" | "twirl" | "wave" | "hips" | "cross" | "wind";
 
 const BASE = "/motion-studio/people/";
 const X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1);
@@ -86,6 +86,8 @@ export class Person {
   private rest = new Map<string, Rest>();
   private readonly turns = new Map<string, THREE.Quaternion>();
   private readonly fingers: [string, THREE.Vector3, number][] = [];
+  /** strands of hair with bones of their own: which one, how far down it, and which side of the head it is on */
+  private readonly hair: { name: string; k: number; seed: number; side: THREE.Vector3 }[] = [];
   /** the foot bones and how high they are when standing */
   private readonly soles: [THREE.Bone, number][] = [];
   private readonly spot = new THREE.Vector3();
@@ -154,6 +156,11 @@ export class Person {
       const b = this.bones.get(side + part);
       if (b) this.soles.push([b, b.getWorldPosition(new THREE.Vector3()).y]);
     }
+    const head = this.at("Head");
+    for (const n of this.bones.keys()) {
+      const m = n.match(/^hair_(\d+)_(\d+)$/);
+      if (m && head) this.hair.push({ name: n, k: +m[2], seed: (+m[1] * 7 + +m[2] * 3) % 11, side: this.at(n)!.sub(head).setY(0).normalize() });
+    }
     const down = new THREE.Vector3(0, -1, 0);
     for (const side of ["Left", "Right"]) for (const [f, amount] of [["Index", 0.22], ["Middle", 0.28], ["Ring", 0.34], ["Pinky", 0.4]] as const)
       for (let j = 1; j <= 3; j++) {
@@ -191,6 +198,18 @@ export class Person {
       if (w) this.turns.set(name, w.clone().invert().multiply(q).multiply(w));
     }
   }
+  /** The studio's hair swing. `push` is where the air goes and how hard, `gust` makes it flap, `flare` lifts it outwards. */
+  private swing(t: number, push: THREE.Vector3, gust: number, flare: number) {
+    const s = Math.sin, axis = new THREE.Vector3();
+    for (const { name, k, seed, side } of this.hair) {
+      const g = 1 + gust * (0.3 * s(t * 2.3 + seed) + 0.18 * s(t * 11.5 + seed * 3 + k * 1.7) - 0.15), flap = gust * 0.12 * s(t * 17 + seed * 5 + k * 2.1);
+      const x = push.x * g + side.x * flare, z = push.z * g + side.z * flare;
+      // hair that hangs down goes towards (x, z) when it turns about (-z, 0, x)
+      axis.set(-z + push.x * flap + s(t * (1.3 + seed * 0.07) + seed + k * 0.6) * 0.02, 0, x + push.z * flap + Math.cos(t * 1.1 + seed) * 0.015);
+      const amount = Math.min(gust ? 0.75 : 0.45, axis.length() * (0.35 + 0.15 * k));
+      if (amount > 1e-4) this.turn(name, axis.normalize(), amount / RAD);
+    }
+  }
   private apply() {
     for (const [n, q] of this.turns) this.bones.get(n)!.quaternion.multiply(q);
     this.turns.clear();
@@ -223,7 +242,8 @@ export class Person {
       r("LeftForeArm", Z, -6); r("RightForeArm", Z, 6);
       r("LeftArm", X, 4); r("RightArm", X, 4);
     };
-    let bob = 0, spin = 0;
+    let bob = 0, spin = 0, gust = 0, flare = 0;
+    const push = new THREE.Vector3();
     const breathe = () => { r("Spine1", X, s(t * 1.7) * 1.2); r("Head", Z, s(t * 0.45) * 2); };
     if (this.move === "walk" || this.move === "run") {
       const run = this.move === "run", w = t * (run ? 10 : 6.6), stride = run ? 38 : 24, bend = run ? 70 : 40;
@@ -238,6 +258,7 @@ export class Person {
       if (run) { r("LeftForeArm", Y, -70); r("RightForeArm", Y, 70); r("Spine", X, 8); }
       r("Hips", Y, s(w) * 5); r("Spine1", Y, -s(w) * 6);
       if (run) bob = Math.abs(Math.cos(w)) * 0.05;
+      push.z = -(run ? 0.22 : 0.06) - s(w * 2) * (run ? 0.08 : 0.03);
     } else if (this.move === "wave") {
       arms(72); breathe();
       this.reach("Right", [-0.75, -0.35, 0.5], [-0.12 + s(t * 8) * 0.3, 0.95, 0.2], [0, 0, 1], ease);
@@ -257,13 +278,18 @@ export class Person {
     } else if (this.move === "twirl") {
       const p = Math.min(1, ((now - this.since) % 3.4) / 2.5);
       arms(60 - s(p * Math.PI) * 30); breathe();
-      spin = p ** 1.4 * Math.PI * 2; bob = s(p * Math.PI) * 0.04;
+      spin = p ** 1.4 * Math.PI * 2; bob = s(p * Math.PI) * 0.04; flare = s(p * Math.PI) * 0.9;
+    } else if (this.move === "wind") {
+      // the helicopter on the roof
+      arms(70 + s(t * 1.7) * 1.5); breathe();
+      r("Head", Y, -6 * ease); gust = ease; push.set(1.0, 0, -0.55).multiplyScalar(ease);
     } else {
       arms(72 + s(t * 1.7) * 1.5); breathe();
       r("Head", Y, s(t * 0.6) * 4); r("Hips", Y, s(t * 0.5) * 2);
     }
     if (this.headTurn) { r("Head", Y, this.headTurn * 0.7); r("Neck", Y, this.headTurn * 0.3); }
     for (const [n, axis, deg] of this.fingers) r(n, axis, deg);
+    this.swing(t, push, gust, flare);
     this.apply();
     this.body.position.y = 0;
     this.body.rotation.y = spin;
