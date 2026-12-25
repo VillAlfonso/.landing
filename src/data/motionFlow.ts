@@ -45,9 +45,9 @@ export const lenses = [24, 35, 50];
 
 export type PersonCard = { id: PersonId; name: string; from: string; body: string; mood: string; move: Move };
 export const people: PersonCard[] = [
+  { id: "hana", name: "Hana", from: "Zombie Crush, Hold Your Breath", mood: "neutral", move: "wind", body: "The crush in Zombie Crush. After two years in the same class, their longest conversation was her telling Kyu to move because he was blocking the vending machine. This is her in the hoodie, with the helicopter wind from the roof scene in her hair." },
   { id: "beniffer", name: "Beniffer", from: "the video with her name on it", mood: "smug", move: "hips", body: "The new girl in town. She sits on the climbing tower, calls everything boring and notices way more than she lets on. A fan character inspired by Tenkai Knights." },
   { id: "suzu", name: "Suzu", from: "Suzu Prequel, Suzu What If", mood: "big-smile", move: "wave", body: "The youngest girl in an idol group. She orders ramen to an empty shrine at night, and the delivery guy ends up as her bodyguard." },
-  { id: "hana", name: "Hana", from: "Zombie Crush, Hold Your Breath", mood: "neutral", move: "wind", body: "The crush in Zombie Crush. After two years in the same class, their longest conversation was her telling Kyu to move because he was blocking the vending machine. This is her in the hoodie, with the helicopter wind from the roof scene in her hair." },
   { id: "kyu", name: "Kyu", from: "every story here", mood: "neutral", move: "idle", body: "The guy telling the stories. No nose, barely an expression, always in trouble." },
 ];
 export const moods: [string, string][] = [["neutral", "neutral"], ["big-smile", "happy"], ["laugh", "laughing"], ["wink", "wink"], ["smug", "smug"], ["flustered", "flustered"], ["surprised", "surprised"], ["annoyed", "annoyed"], ["teary", "teary"], ["furious", "furious"]];
