@@ -80,7 +80,7 @@ export default function People() {
             </div>
             <h4 className="mt-6 text-[12px] font-semibold">pose</h4>
             <div role="group" aria-label="Pick a pose" className="mt-2 flex flex-wrap gap-2">
-              {moves.map(([id, label]) => <button key={id} type="button" aria-pressed={id === move} onClick={() => { setMove(id); stage.current?.setMove(id); }} className={pill(id === move)}>{label}</button>)}
+              {moves.filter(([id]) => id !== "wind" || person.id === "hana").map(([id, label]) => <button key={id} type="button" aria-pressed={id === move} onClick={() => { setMove(id); stage.current?.setMove(id); }} className={pill(id === move)}>{label}</button>)}
             </div>
           </>
         )}
