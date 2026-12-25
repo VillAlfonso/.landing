@@ -85,10 +85,6 @@ export default function FlowStage() {
     go(i);
     if (strip.current && strip.current.getBoundingClientRect().top < 0) strip.current.scrollIntoView();
   };
-  useEffect(() => {
-    const list = strip.current, on = list?.children[at] as HTMLElement | undefined;
-    if (list && on) list.scrollTo({ left: on.offsetLeft - list.clientWidth / 2 + on.offsetWidth / 2 });
-  }, [at]);
 
   // the street puts itself together, one part at a time
   useEffect(() => {
@@ -178,12 +174,12 @@ export default function FlowStage() {
 
   return (
     <div>
-      <ol ref={strip} className="relative -mx-5 flex scroll-mt-24 gap-1 overflow-x-auto px-5 pb-3 md:mx-0 md:px-0">
+      <ol ref={strip} className="grid scroll-mt-24 grid-cols-4 gap-2 md:grid-cols-8">
         {flow.map((s, i) => (
-          <li key={s.id} className="shrink-0 md:flex-1">
-            <button type="button" onClick={() => go(i)} aria-current={i === at ? "step" : undefined}
-              className={`min-h-11 w-full whitespace-nowrap border-b-2 px-3 text-left text-[12px] ${i === at ? "border-ink" : "border-ink/15 text-ink/55 hover:border-ink/50 hover:text-ink"}`}>
-              <span className="mr-2 font-hand text-xl text-ink/45">{i + 1}</span>{s.short}
+          <li key={s.id}>
+            <button type="button" onClick={() => go(i)} aria-current={i === at ? "step" : undefined} style={{ "--c": s.color } as React.CSSProperties}
+              className={`group flex w-full cursor-pointer flex-col items-start gap-1.5 whitespace-nowrap rounded-lg border-2 border-(--c) p-2 text-left text-[11px] max-sm:px-1.5 sm:text-[12px] font-medium transition-transform motion-safe:hover:-translate-y-1 ${i === at ? "bg-(--c) text-[#17150f]" : "bg-(--c)/12 hover:bg-(--c)/30"}`}>
+              <span className={`flex h-8 w-8 items-center justify-center rounded font-display text-lg leading-none ${i === at ? "bg-[#17150f] text-(--c)" : "bg-(--c) text-[#17150f]"}`}>{i + 1}</span>{s.short}
             </button>
           </li>
         ))}
@@ -191,7 +187,7 @@ export default function FlowStage() {
 
       <div className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_350px] lg:grid-rows-[auto_1fr] lg:gap-x-8">
         <div className="lg:col-start-2 lg:row-start-1">
-          <p className={small}>step {at + 1} of {flow.length} · {step.who}</p>
+          <p className="inline-block rounded px-2 py-1 text-[11px] font-medium text-[#17150f]" style={{ background: step.color }}>step {at + 1} of {flow.length} · {step.who}</p>
           <h3 className="mt-2 font-display text-3xl uppercase">{step.title}</h3>
           <p className="mt-3 text-[13px] leading-6 text-ink/70">{step.body}</p>
         </div>
@@ -372,7 +368,7 @@ export default function FlowStage() {
           </div>
           <div className="flex gap-3">
             <button type="button" disabled={at === 0} onClick={() => turnTo(at - 1)} className={pill()}>← back</button>
-            <button type="button" onClick={() => turnTo((at + 1) % flow.length)} className={`${pill(true)} flex-1`}>
+            <button type="button" onClick={() => turnTo((at + 1) % flow.length)} className="min-h-11 flex-1 rounded px-4 text-[12px] font-medium text-[#17150f] hover:brightness-95" style={{ background: flow[(at + 1) % flow.length].color }}>
               {at === flow.length - 1 ? "make another one ↺" : `next: ${flow[at + 1].short} →`}
             </button>
           </div>

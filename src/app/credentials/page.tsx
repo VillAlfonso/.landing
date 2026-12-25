@@ -110,6 +110,7 @@ export default function CredentialsPage() {
                   <img
                     src={b.image}
                     alt=""
+                    loading="lazy"
                     className="h-20 w-20 object-contain"
                   />
                 ) : (

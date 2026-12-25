@@ -4,7 +4,8 @@
  */
 import * as THREE from "three";
 import { opening, shots, words } from "@/data/benifferOpening";
-import { calm, Person, shotLight, toon, type PersonId } from "./person";
+import { Pace } from "./pace";
+import { calm, OUTLINES, Person, shotLight, toon, type PersonId } from "./person";
 
 export type StepId = "script" | "voice" | "words" | "compose" | "build" | "previz" | "change" | "export";
 export type Light = "pm" | "golden" | "night";
@@ -42,6 +43,7 @@ const near = (a: number, b: number) => Math.atan2(Math.sin(a - b), Math.cos(a - 
 
 export class FlowScene {
   private readonly renderer: THREE.WebGLRenderer;
+  private readonly pace: Pace;
   private readonly scene = new THREE.Scene();
   private readonly camera = new THREE.PerspectiveCamera(38, 1.6, 0.05, 160);
   private readonly film = new THREE.PerspectiveCamera(37, 16 / 9, 0.05, 160);
@@ -116,6 +118,8 @@ export class FlowScene {
   constructor(private readonly canvas: HTMLCanvasElement, drafts: Draft[], cards: { kind: string; name: string }[], private readonly on: Events) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "low-power" });
     this.renderer.autoClear = false;
+    this.pace = new Pace(this.renderer);
+    this.camera.layers.enable(OUTLINES);
     const css = getComputedStyle(canvas), font = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
     this.fonts = { display: font("--font-anton", "Impact, sans-serif"), mono: font("--font-plex-mono", "monospace"), hand: font("--font-caveat", "cursive") };
     this.scene.background = this.sky;
@@ -550,18 +554,19 @@ export class FlowScene {
   resize() {
     const w = this.canvas.clientWidth, h = this.canvas.clientHeight;
     if (!w || !h) return;
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, w < 640 ? 1.75 : 2));
+    this.renderer.setPixelRatio(this.pace.ratio);
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h; this.camera.updateProjectionMatrix();
     this.jump = true; this.draw();
   }
-  start() { if (this.running || this.lost) return; this.running = true; this.last = performance.now(); this.frame = requestAnimationFrame(this.tick); }
+  start() { if (this.running || this.lost) return; this.running = true; this.last = performance.now(); this.pace.restart(); this.frame = requestAnimationFrame(this.tick); }
   stop() { this.running = false; cancelAnimationFrame(this.frame); }
   private readonly onLost = (e: Event) => { e.preventDefault(); this.stop(); };
   private readonly onBack = () => this.start();
   private readonly tick = (now: number) => {
     if (!this.running) return;
     this.frame = requestAnimationFrame(this.tick);
+    if (!this.pace.ready(now)) return;
     const dt = Math.min(0.05, (now - this.last) / 1000);
     this.last = now;
     this.render(dt);
@@ -581,6 +586,7 @@ export class FlowScene {
     r.setScissorTest(false); r.setViewport(0, 0, w, h); r.clear();
     if (film) {
       this.rig.visible = this.ring.visible = false;
+      this.film.layers.enable(OUTLINES);
       const fh = Math.min(h, w * 9 / 16), fw = fh * 16 / 9;
       r.setClearColor(0x000000); r.clear();
       r.setViewport((w - fw) / 2, (h - fh) / 2, fw, fh); r.setScissor((w - fw) / 2, (h - fh) / 2, fw, fh); r.setScissorTest(true);
@@ -592,6 +598,8 @@ export class FlowScene {
     if (inset) {
       const iw = Math.max(132, Math.min(280, w * 0.3)), ih = iw * 9 / 16, x = w - iw - 12, y = h - ih - 12;
       this.rig.visible = this.ring.visible = false;
+      // too small there for the ink line to show, and it doubles what a character costs
+      this.film.layers.disable(OUTLINES);
       r.setScissorTest(true);
       r.setScissor(x - 2, y - 2, iw + 4, ih + 4); r.setViewport(x - 2, y - 2, iw + 4, ih + 4); r.setClearColor(0xffffff); r.clear();
       r.setScissor(x, y, iw, ih); r.setViewport(x, y, iw, ih);
