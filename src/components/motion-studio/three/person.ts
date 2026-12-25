@@ -86,8 +86,8 @@ export class Person {
   private rest = new Map<string, Rest>();
   private readonly turns = new Map<string, THREE.Quaternion>();
   private readonly fingers: [string, THREE.Vector3, number][] = [];
-  /** strands of hair with bones of their own: which one, how far down it, and which side of the head it is on */
-  private readonly hair: { name: string; k: number; seed: number; side: THREE.Vector3 }[] = [];
+  /** strands of hair and skirt panels with bones of their own: how far down each bone is, and which side it is on */
+  private readonly hair: { skirt: boolean;  name: string; k: number; seed: number; side: THREE.Vector3 }[] = [];
   /** the foot bones and how high they are when standing */
   private readonly soles: [THREE.Bone, number][] = [];
   private readonly spot = new THREE.Vector3();
@@ -156,10 +156,12 @@ export class Person {
       const b = this.bones.get(side + part);
       if (b) this.soles.push([b, b.getWorldPosition(new THREE.Vector3()).y]);
     }
-    const head = this.at("Head");
+    const head = this.at("Head"), hips = this.at("Hips");
     for (const n of this.bones.keys()) {
-      const m = n.match(/^hair_(\d+)_(\d+)$/);
-      if (m && head) this.hair.push({ name: n, k: +m[2], seed: (+m[1] * 7 + +m[2] * 3) % 11, side: this.at(n)!.sub(head).setY(0).normalize() });
+      const m = n.match(/^(hair|skirt)_(\d+)_(\d+)$/), skirt = m?.[1] === "skirt";
+      // every panel starts at the middle of the hips, so its last bone says which side it hangs on
+      const from = skirt ? hips : head, tip = skirt && m ? this.at(`skirt_${m[2]}_3`) : this.at(n);
+      if (m && from && tip) this.hair.push({ name: n, skirt, k: +m[3], seed: (+m[2] * 7 + +m[3] * 3) % 11, side: tip.sub(from).setY(0).normalize() });
     }
     const down = new THREE.Vector3(0, -1, 0);
     for (const side of ["Left", "Right"]) for (const [f, amount] of [["Index", 0.22], ["Middle", 0.28], ["Ring", 0.34], ["Pinky", 0.4]] as const)
@@ -198,15 +200,15 @@ export class Person {
       if (w) this.turns.set(name, w.clone().invert().multiply(q).multiply(w));
     }
   }
-  /** The studio's hair swing. `push` is where the air goes and how hard, `gust` makes it flap, `flare` lifts it outwards. */
+  /** The studio's swing for hair and skirt, the skirt only a little, in a ripple that runs round it. `push` is where the air goes and how hard, `gust` makes it flap, `flare` lifts it outwards. */
   private swing(t: number, push: THREE.Vector3, gust: number, flare: number) {
     const s = Math.sin, axis = new THREE.Vector3();
-    for (const { name, k, seed, side } of this.hair) {
+    for (const { name, skirt, k, seed, side } of this.hair) {
       const g = 1 + gust * (0.3 * s(t * 2.3 + seed) + 0.18 * s(t * 11.5 + seed * 3 + k * 1.7) - 0.15), flap = gust * 0.12 * s(t * 17 + seed * 5 + k * 2.1);
       const x = push.x * g + side.x * flare, z = push.z * g + side.z * flare;
       // hair that hangs down goes towards (x, z) when it turns about (-z, 0, x)
       axis.set(-z + push.x * flap + s(t * (1.3 + seed * 0.07) + seed + k * 0.6) * 0.02, 0, x + push.z * flap + Math.cos(t * 1.1 + seed) * 0.015);
-      const amount = Math.min(gust ? 0.75 : 0.45, axis.length() * (0.35 + 0.15 * k));
+      const amount = skirt ? Math.min(0.4, axis.length() * (0.15 + 0.1 * k)) * (0.5 + 0.5 * s(t * (gust ? 5.5 : 2.4) + Math.atan2(side.x, side.z) * 2 - k * 0.7)) : Math.min(gust ? 0.75 : 0.45, axis.length() * (0.35 + 0.15 * k));
       if (amount > 1e-4) this.turn(name, axis.normalize(), amount / RAD);
     }
   }
